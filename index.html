@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duet — Dating pentru 40+</title>
+<meta name="description" content="Duet este o aplicație de cunoaștere pentru români peste 40 de ani. Simplă, sigură, fără grabă.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --cream-deep: #F2EAE0;
+    --ink: #2B1810;
+    --ink-soft: #6B5A4E;
+    --coral: #E8544A;
+    --coral-deep: #C73D34;
+    --berry: #C9485F;
+    --gold: #D4A24C;
+    --gold-deep: #B8862F;
+    --line: rgba(43, 24, 16, 0.12);
+    --paper: #FFFFFF;
+    --shadow-soft: 0 30px 60px -20px rgba(43, 24, 16, 0.18);
+    --shadow-tight: 0 8px 24px -8px rgba(43, 24, 16, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Figtree', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible, .tab:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ============ TEXTURE BACKDROP ============ */
+  .grain-bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle at 1px 1px, rgba(43,24,16,0.035) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 246, 240, 0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; max-width: 1180px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(155deg, var(--coral), var(--coral-deep));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px -2px rgba(232, 84, 74, 0.45);
+  }
+  .brand-mark svg { width: 17px; height: 17px; }
+  .nav-links { display: flex; gap: 36px; font-size: 15px; font-weight: 600; }
+  .nav-links a { color: var(--ink-soft); transition: color 0.2s; position: relative; }
+  .nav-links a:hover { color: var(--coral-deep); }
+  .nav-cta {
+    background: var(--ink); color: var(--cream);
+    padding: 11px 22px; border-radius: 100px; font-weight: 700; font-size: 14px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); background: var(--coral-deep); }
+  .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav-mobile-toggle svg { width: 24px; height: 24px; color: var(--ink); }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-mobile-toggle { display: block; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: 96px 32px 60px;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 7px 16px; border-radius: 100px; font-size: 13px; font-weight: 700;
+    color: var(--coral-deep); margin-bottom: 28px; box-shadow: var(--shadow-tight);
+  }
+  .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+  .hero h1 {
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.04;
+    margin-bottom: 26px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--coral-deep);
+    background: linear-gradient(120deg, transparent 0%, transparent 4%, rgba(232,84,74,0.16) 4%, rgba(232,84,74,0.16) 96%, transparent 96%);
+    padding: 0 2px;
+  }
+  .hero-sub {
+    font-size: 19px; color: var(--ink-soft); max-width: 480px; margin-bottom: 38px;
+    line-height: 1.55;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
+  .btn-primary {
+    background: var(--coral); color: white;
+    padding: 16px 30px; border-radius: 100px; font-weight: 700; font-size: 16px;
+    box-shadow: 0 16px 32px -10px rgba(232, 84, 74, 0.55);
+    transition: transform 0.2s, box-shadow 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -10px rgba(232, 84, 74, 0.65); }
+  .btn-ghost {
+    background: transparent; color: var(--ink); border: 1.5px solid var(--line);
+    padding: 16px 28px; border-radius: 100px; font-weight: 700; font-size: 16px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--ink); background: var(--paper); }
+
+  .hero-proof { display: flex; align-items: center; gap: 14px; }
+  .proof-stack { display: flex; }
+  .proof-stack span {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2.5px solid var(--cream);
+    margin-left: -10px; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: white;
+  }
+  .proof-stack span:nth-child(1) { background: #C9485F; margin-left: 0; }
+  .proof-stack span:nth-child(2) { background: #E8544A; }
+  .proof-stack span:nth-child(3) { background: #D4A24C; }
+  .hero-proof-text { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+  .hero-proof-text strong { color: var(--ink); }
+
+  /* Hero phone showcase */
+  .hero-visual { position: relative; display: flex; justify-content: center; }
+  .phone-frame {
+    position: relative; width: 290px;
+    border-radius: 42px; padding: 12px;
+    background: linear-gradient(165deg, #3a2218, #1a0f0a);
+    box-shadow: var(--shadow-soft), inset 0 2px 4px rgba(255,255,255,0.08);
+    transform: rotate(-3deg);
+  }
+  .phone-notch {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 22px; background: #1a0f0a; border-radius: 0 0 16px 16px; z-index: 5;
+  }
+  .phone-screen {
+    border-radius: 32px; overflow: hidden; aspect-ratio: 760/1647; background: var(--ink);
+  }
+  .phone-screen img { width: 100%; display: block; }
+  .hero-deco-1 {
+    position: absolute; top: -8%; right: -6%; width: 130px; height: 130px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(212,162,76,0.35), transparent 70%);
+    filter: blur(6px); z-index: -1;
+  }
+  .hero-deco-2 {
+    position: absolute; bottom: 6%; left: -10%; width: 160px; height: 160px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(201,72,95,0.22), transparent 70%);
+    filter: blur(10px); z-index: -1;
+  }
+  .floating-heart {
+    position: absolute; color: var(--coral); opacity: 0.55;
+    animation: float 7s ease-in-out infinite;
+  }
+  .floating-heart.h1 { top: 6%; left: -2%; font-size: 26px; animation-delay: 0s; }
+  .floating-heart.h2 { top: 58%; right: -4%; font-size: 20px; animation-delay: 2.4s; color: var(--gold); }
+  .floating-heart.h3 { bottom: 4%; left: 14%; font-size: 16px; animation-delay: 4.6s; color: var(--berry); }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(8deg); }
+  }
+
+  @media (max-width: 880px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-ctas { justify-content: center; }
+    .hero-proof { justify-content: center; }
+    .hero-visual { margin-top: 20px; }
+    .phone-frame { transform: rotate(0deg); width: 250px; }
+  }
+
+  /* ============ TRUST STRIP ============ */
+  .trust-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--cream-deep);
+    padding: 22px 32px;
+  }
+  .trust-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+  .trust-item svg { width: 18px; height: 18px; color: var(--coral-deep); flex-shrink: 0; }
+
+  /* ============ SECTION HEADERS ============ */
+  .section { padding: 100px 32px; }
+  .section-narrow { max-width: 1180px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--coral-deep); margin-bottom: 14px;
+  }
+  .section-title { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; margin-bottom: 18px; max-width: 680px; }
+  .section-sub { font-size: 17px; color: var(--ink-soft); max-width: 540px; margin-bottom: 56px; line-height: 1.6; }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  /* ============ APP TOUR — alternating showcase ============ */
+  .tour-row {
+    display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: center;
+    margin-bottom: 110px;
+  }
+  .tour-row:last-child { margin-bottom: 0; }
+  .tour-row.reverse { grid-template-columns: 1.15fr 0.85fr; }
+  .tour-row.reverse .tour-visual { order: 2; }
+  .tour-num { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--coral); margin-bottom: 16px; letter-spacing: 0.04em; }
+  .tour-row h3 { font-size: clamp(24px, 2.6vw, 32px); margin-bottom: 16px; line-height: 1.2; }
+  .tour-row p { font-size: 16px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 24px; }
+  .tour-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tour-pill {
+    background: var(--paper); border: 1px solid var(--line); padding: 8px 16px;
+    border-radius: 100px; font-size: 13px; font-weight: 600; color: var(--ink-soft);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tour-pill svg { width: 13px; height: 13px; color: var(--coral); }
+
+  .tour-visual { display: flex; justify-content: center; }
+  .device-card {
+    width: 280px; border-radius: 36px; padding: 10px;
+    background: linear-gradient(165deg, #3a2218, #1a0f0a);
+    box-shadow: var(--shadow-soft);
+  }
+  .device-card .screen { border-radius: 28px; overflow: hidden; }
+  .device-card .screen img { width: 100%; display: block; }
+
+  @media (max-width: 880px) {
+    .tour-row, .tour-row.reverse { grid-template-columns: 1fr; text-align: center; gap: 36px; }
+    .tour-row.reverse .tour-visual { order: 0; }
+    .tour-pills { justify-content: center; }
+    .tour-row p { margin-left: auto; margin-right: auto; }
+  }
+
+  /* ============ WHY 40+ — feature grid ============ */
+  .feature-section { background: var(--ink); color: var(--cream); }
+  .feature-section .eyebrow { color: var(--gold); }
+  .feature-section .section-title { color: var(--cream); }
+  .feature-section .section-sub { color: rgba(250,246,240,0.62); }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(250,246,240,0.1); border-radius: 24px; overflow: hidden; }
+  .feature-card { background: #241108; padding: 36px 30px; transition: background 0.25s; }
+  .feature-card:hover { background: #2e150c; }
+  .feature-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: rgba(232,84,74,0.18); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .feature-icon svg { width: 22px; height: 22px; color: var(--coral); }
+  .feature-card h4 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--cream); }
+  .feature-card p { font-size: 14.5px; color: rgba(250,246,240,0.58); line-height: 1.6; }
+
+  @media (max-width: 880px) { .feature-grid { grid-template-columns: 1fr; } }
+
+  /* ============ PRICING ============ */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .price-card {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 26px;
+    padding: 36px 30px; position: relative; transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-tight); }
+  .price-card.featured {
+    border-color: var(--gold-deep);
+    background: linear-gradient(165deg, #FFF8EA, #FCEFD2);
+    box-shadow: 0 24px 48px -16px rgba(212,162,76,0.4);
+  }
+  .price-badge {
+    position: absolute; top: -13px; left: 30px;
+    background: var(--gold-deep); color: white; font-size: 12px; font-weight: 800;
+    padding: 5px 14px; border-radius: 100px; letter-spacing: 0.03em;
+  }
+  .price-tier { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px; }
+  .price-tier.free { color: var(--ink-soft); }
+  .price-tier.silver { color: #8A8A8A; }
+  .price-tier.gold { color: var(--gold-deep); }
+  .price-card h3 { font-size: 26px; margin-bottom: 4px; }
+  .price-amount { font-size: 38px; font-weight: 700; margin: 14px 0 4px; }
+  .price-amount span { font-size: 16px; font-weight: 500; color: var(--ink-soft); }
+  .price-old { font-size: 14px; color: var(--ink-soft); text-decoration: line-through; margin-bottom: 18px; }
+  .price-list { list-style: none; margin: 22px 0 28px; display: flex; flex-direction: column; gap: 12px; }
+  .price-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--ink-soft); }
+  .price-list li svg { width: 16px; height: 16px; color: var(--coral); margin-top: 2px; flex-shrink: 0; }
+  .price-cta {
+    display: block; text-align: center; padding: 13px; border-radius: 100px;
+    font-weight: 700; font-size: 15px; border: 1.5px solid var(--ink); color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .price-cta:hover { background: var(--ink); color: var(--cream); }
+  .price-cta.gold-cta { background: var(--gold-deep); border-color: var(--gold-deep); color: white; }
+  .price-cta.gold-cta:hover { background: #9c7126; }
+
+  @media (max-width: 880px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+  /* ============ TESTIMONIAL / STORY STRIP ============ */
+  .story-section { background: var(--cream-deep); }
+  .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .story-card {
+    background: var(--paper); border-radius: 22px; padding: 32px;
+    border: 1px solid var(--line); position: relative;
+  }
+  .story-quote-mark { font-family: 'Fraunces', serif; font-size: 60px; color: var(--coral); opacity: 0.22; line-height: 0.5; margin-bottom: 8px; }
+  .story-card p { font-size: 15.5px; line-height: 1.6; color: var(--ink); margin-bottom: 22px; font-style: italic; }
+  .story-person { display: flex; align-items: center; gap: 12px; }
+  .story-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 14px; flex-shrink: 0; }
+  .story-name { font-weight: 700; font-size: 14.5px; }
+  .story-loc { font-size: 13px; color: var(--ink-soft); }
+
+  @media (max-width: 880px) { .story-grid { grid-template-columns: 1fr; } }
+
+  /* ============ SAFETY ============ */
+  .safety-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .safety-list { display: flex; flex-direction: column; gap: 26px; }
+  .safety-item { display: flex; gap: 18px; }
+  .safety-num {
+    width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--coral);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--coral-deep);
+    flex-shrink: 0; font-family: 'Fraunces', serif; font-size: 16px;
+  }
+  .safety-item h4 { font-size: 17px; margin-bottom: 6px; }
+  .safety-item p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+  .safety-visual {
+    background: linear-gradient(160deg, var(--coral) 0%, var(--berry) 100%);
+    border-radius: 28px; padding: 48px 40px; color: white; position: relative; overflow: hidden;
+  }
+  .safety-visual::before {
+    content: ''; position: absolute; top: -40%; right: -30%; width: 280px; height: 280px;
+    border-radius: 50%; background: rgba(255,255,255,0.08);
+  }
+  .safety-visual h3 { color: white; font-size: 26px; margin-bottom: 14px; position: relative; }
+  .safety-visual p { color: rgba(255,255,255,0.88); font-size: 15.5px; line-height: 1.65; margin-bottom: 28px; position: relative; }
+  .safety-stat { display: flex; gap: 28px; position: relative; }
+  .safety-stat-item .num { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 700; }
+  .safety-stat-item .label { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+
+  @media (max-width: 880px) { .safety-row { grid-template-columns: 1fr; } }
+
+  /* ============ FAQ ============ */
+  .faq-list { display: flex; flex-direction: column; gap: 14px; max-width: 760px; margin: 0 auto; }
+  .faq-item {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; transition: border-color 0.2s;
+  }
+  .faq-item[open] { border-color: var(--coral); }
+  .faq-item summary {
+    padding: 22px 26px; cursor: pointer; font-weight: 700; font-size: 16px;
+    display: flex; justify-content: space-between; align-items: center; list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .icon {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--cream-deep);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: 16px;
+    transition: transform 0.25s, background 0.25s;
+  }
+  .faq-item[open] summary .icon { background: var(--coral); transform: rotate(45deg); }
+  .faq-item[open] summary .icon svg { stroke: white; }
+  .faq-item summary .icon svg { width: 14px; height: 14px; stroke: var(--ink); }
+  .faq-answer { padding: 0 26px 24px; font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {
+    background: linear-gradient(150deg, #2B1810, #1a0f0a);
+    color: var(--cream); text-align: center; border-radius: 36px;
+    padding: 80px 40px; position: relative; overflow: hidden; margin: 0 32px;
+  }
+  .final-cta::before, .final-cta::after {
+    content: ''; position: absolute; border-radius: 50%; pointer-events: none;
+  }
+  .final-cta::before { top: -20%; left: -10%; width: 320px; height: 320px; background: radial-gradient(circle, rgba(232,84,74,0.28), transparent 70%); }
+  .final-cta::after { bottom: -30%; right: -8%; width: 360px; height: 360px; background: radial-gradient(circle, rgba(212,162,76,0.22), transparent 70%); }
+  .final-cta h2 { color: var(--cream); font-size: clamp(30px, 4vw, 46px); margin-bottom: 18px; position: relative; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .final-cta p { color: rgba(250,246,240,0.68); font-size: 17px; margin-bottom: 36px; position: relative; }
+  .final-cta .btn-primary { font-size: 17px; padding: 18px 36px; position: relative; }
+
+  /* ============ FOOTER ============ */
+  .footer { padding: 64px 32px 36px; }
+  .footer-inner { max-width: 1180px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand .brand { margin-bottom: 14px; }
+  .footer-brand p { font-size: 14px; color: var(--ink-soft); max-width: 260px; line-height: 1.6; }
+  .footer-col h5 { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 11px; transition: color 0.2s; font-weight: 500; }
+  .footer-col a:hover { color: var(--coral-deep); }
+  .footer-bottom {
+    border-top: 1px solid var(--line); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: 13.5px; color: var(--ink-soft);
+  }
+
+  @media (max-width: 880px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .final-cta { margin: 0 16px; padding: 60px 24px; }
+  }
+
+  /* ============ LEGAL PAGES (hidden by default, shown via hash routing) ============ */
+  .legal-page { display: none; padding: 140px 32px 100px; max-width: 760px; margin: 0 auto; }
+  .legal-page.active { display: block; }
+  .main-content.hidden { display: none; }
+  .legal-page h1 { font-size: 36px; margin-bottom: 8px; }
+  .legal-meta { font-size: 14px; color: var(--ink-soft); margin-bottom: 48px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .legal-page h2 { font-size: 22px; margin-top: 44px; margin-bottom: 16px; }
+  .legal-page h3 { font-size: 17px; margin-top: 26px; margin-bottom: 10px; font-family: 'Figtree', sans-serif; font-weight: 700; }
+  .legal-page p { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 14px; }
+  .legal-page p strong, .legal-page li strong { color: var(--ink); }
+  .legal-page ul, .legal-page ol { margin: 0 0 16px 20px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.75; }
+  .legal-page li { margin-bottom: 8px; }
+  .legal-page a { color: var(--coral-deep); font-weight: 600; text-decoration: underline; }
+  .legal-page table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14.5px; }
+  .legal-page th, .legal-page td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; color: var(--ink-soft); }
+  .legal-page th { background: var(--cream-deep); color: var(--ink); font-weight: 700; }
+  .legal-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--coral-deep); margin-bottom: 32px; font-size: 14.5px; }
+  .legal-back svg { width: 16px; height: 16px; }
+  .legal-divider { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
+
+  /* Mobile nav drawer */
+  .mobile-drawer {
+    position: fixed; inset: 0; background: var(--cream); z-index: 100;
+    display: none; flex-direction: column; padding: 28px 32px;
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+  .mobile-drawer a { font-size: 22px; font-weight: 700; font-family: 'Fraunces', serif; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .mobile-drawer .nav-cta { margin-top: 24px; text-align: center; display: block; }
+  .close-drawer { background: none; border: none; cursor: pointer; }
+  .close-drawer svg { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+
+<div class="grain-bg"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand" onclick="showMain()">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg>
+      </span>
+      Duet
+    </a>
+    <div class="nav-links">
+      <a href="#tour">Cum funcționează</a>
+      <a href="#siguranta">Siguranță</a>
+      <a href="#preturi">Abonamente</a>
+      <a href="#faq">Întrebări</a>
+    </div>
+    <a href="#preturi" class="nav-cta">Descarcă Duet</a>
+    <button class="nav-mobile-toggle" onclick="document.getElementById('drawer').classList.add('open')" aria-label="Deschide meniul">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="drawer">
+  <div class="mobile-drawer-top">
+    <span class="brand" style="font-size:20px;"><span class="brand-mark" style="width:28px;height:28px;"><svg viewBox="0 0 24 24" fill="white" style="width:14px;height:14px;"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg></span>Duet</span>
+    <button class="close-drawer" onclick="document.getElementById('drawer').classList.remove('open')" aria-label="Închide meniul">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="#tour" onclick="document.getElementById('drawer').classList.remove('open')">Cum funcționează</a>
+  <a href="#siguranta" onclick="document.getElementById('drawer').classList.remove('open')">Siguranță</a>
+  <a href="#preturi" onclick="document.getElementById('drawer').classList.remove('open')">Abonamente</a>
+  <a href="#faq" onclick="document.getElementById('drawer').classList.remove('open')">Întrebări</a>
+  <a href="#preturi" class="nav-cta" onclick="document.getElementById('drawer').classList.remove('open')">Descarcă Duet</a>
+</div>
+
+<div class="main-content" id="mainContent">
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span> Făcut în Iași, pentru România</div>
+      <h1>O nouă poveste <em>nu are vârstă.</em></h1>
+      <p class="hero-sub">Duet e locul unde oamenii de peste 40 de ani se cunosc fără presiune, fără swipe-uri obositoare și fără să se simtă pe un site făcut pentru altcineva.</p>
+      <div class="hero-ctas">
+        <a href="#preturi" class="btn-primary">
+          Descarcă gratuit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:16px;height:16px;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#tour" class="btn-ghost">Vezi cum merge</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-stack">
+          <span>MI</span><span>IP</span><span>ED</span>
+        </div>
+        <div class="hero-proof-text"><strong>Sute de profiluri</strong> active deja în Iași și Moldova</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="floating-heart h1">♥</span>
+      <span class="floating-heart h2">♥</span>
+      <span class="floating-heart h3">♥</span>
+      <div class="hero-deco-1"></div>
+      <div class="hero-deco-2"></div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <img src="assets/screen-discover.png" alt="Ecranul Descoperă din aplicația Duet, cu profilul Mariei Ionescu, 58 ani, din Iași" loading="eager">
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TRUST STRIP ============ -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg>
+      Profiluri verificate, fără bot-uri
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Conversație doar după potrivire reciprocă
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      Gratuit pentru a vedea și a vorbi
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      Locația ta exactă nu e niciodată afișată
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP TOUR ============ -->
+<section class="section" id="tour">
+  <div class="section-narrow">
+    <div class="eyebrow">Cum funcționează</div>
+    <h2 class="section-title">Trei pași, fără bătaie de cap</h2>
+    <p class="section-sub">Nu trebuie să fii expert în telefoane ca să găsești pe cineva. Am construit Duet exact pentru oamenii care vor un proces simplu, nu o aplicație complicată.</p>
+
+    <div class="tour-row">
+      <div>
+        <div class="tour-num">01 — Descoperă</div>
+        <h3>Vezi un profil întreg, nu doar o poză</h3>
+        <p>În loc de swipe rapid, Duet îți arată o poveste: nume, oraș, ce caută persoana și câteva rânduri scrise de ea. Citești, te gândești, apoi alegi „Interesat" sau „Treci" — în ritmul tău.</p>
+        <div class="tour-pills">
+          <span class="tour-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg> Doar bio reale</span>
+          <span class="tour-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Niciun grabă</span>
+        </div>
+      </div>
+      <div class="tour-visual">
+        <div class="device-card">
+          <div class="screen"><img src="assets/screen-discover.png" alt="Profilul Mariei Ionescu pe ecranul Descoperă, cu butoanele Treci și Interesat" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-row reverse">
+      <div>
+        <div class="tour-num">02 — Potriviri</div>
+        <h3>Conversația începe doar dacă vă place amândurora</h3>
+        <p>Niciun mesaj nu ajunge la cineva care nu te-a ales și el. Când amândoi apăsați „Interesat", apare un Duet — și abia atunci puteți vorbi. Așa nu mai primești niciodată mesaje nedorite.</p>
+        <div class="tour-pills">
+          <span class="tour-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Reciprocitate obligatorie</span>
+          <span class="tour-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg> Notificare instant</span>
+        </div>
+      </div>
+      <div class="tour-visual">
+        <div class="device-card">
+          <div class="screen"><img src="assets/screen-matches.png" alt="Ecranul Potriviri din aplicația Duet, cu doi useri puși la potrivit, Maria și Ion" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-row">
+      <div>
+        <div class="tour-num">03 — Conversație</div>
+        <h3>Mesaje clare, fără reclame, fără presiune</h3>
+        <p>Chat-ul Duet e simplu ca un SMS — text mare, fără gesturi complicate. Discuți în ritmul tău, la o cafea sau seara, fără ca platforma să te grăbească.</p>
+        <div class="tour-pills">
+          <span class="tour-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg> Mesaje fără limită</span>
+          <span class="tour-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Vezi doar persoanele cu care ai potrivire</span>
+        </div>
+      </div>
+      <div class="tour-visual">
+        <div class="device-card">
+          <div class="screen"><img src="assets/screen-chat.png" alt="Conversație din aplicația Duet între utilizator și Ion Popescu" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY 40+ FEATURES ============ -->
+<section class="section feature-section">
+  <div class="section-narrow">
+    <div class="eyebrow">De ce Duet, nu altă aplicație</div>
+    <h2 class="section-title">Construit pentru oameni care știu ce vor</h2>
+    <p class="section-sub">Aplicațiile de dating obișnuite sunt făcute pentru tineri de 20 de ani care vor distracție rapidă. Duet e construit pentru oameni care vor o conexiune adevărată — și au timp pentru ea.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+        <h4>Profiluri cu poveste, nu doar o fotografie</h4>
+        <p>Fiecare profil are loc pentru o descriere reală — ce te face fericit, ce cauți, cum e o zi obișnuită din viața ta. Nu doar o poză și un nume.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </div>
+        <h4>Locația ta rămâne privată</h4>
+        <p>Arătăm doar o distanță aproximativă față de ceilalți utilizatori — niciodată coordonate exacte, adresa sau cartierul tău.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg>
+        </div>
+        <h4>Raportare și blocare în două secunde</h4>
+        <p>Dacă o conversație nu se simte bine, o închizi instant. Profilul raportat e revizuit de echipa noastră, nu de un algoritm rece.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21V9a2 2 0 012-2h2a2 2 0 012 2v12M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h2M15 21h4a2 2 0 002-2v-9.5L17 6"/></svg>
+        </div>
+        <h4>Litere mari, butoane clare</h4>
+        <p>N-ai nevoie de ochelari noi ca să citești ecranul. Totul e gândit să se vadă bine și să se înțeleagă din prima.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h4>Conectare prin Facebook sau Google</h4>
+        <p>Niciun cont nou de inventat, nicio parolă de reținut. Te loghezi cu contul pe care îl folosești deja zilnic.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        </div>
+        <h4>Gratuit pentru a căuta și a vorbi</h4>
+        <p>Toate funcțiile de bază — discovery, potriviri, mesaje — sunt complet gratuite. Plătești doar dacă vrei extra vizibilitate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORIES ============ -->
+<section class="section story-section">
+  <div class="section-narrow">
+    <div class="eyebrow center">Voci din comunitate</div>
+    <h2 class="section-title center">Genul de poveste pe care îl auzim des</h2>
+    <p class="section-sub center">Exemple inspirate de feedback-ul testerilor din Iași — nume schimbate pentru intimitate.</p>
+
+    <div class="story-grid">
+      <div class="story-card">
+        <div class="story-quote-mark">"</div>
+        <p>Mă gândeam că la 58 de ani n-am ce căuta pe o aplicație. Mi-a luat trei zile să găsesc pe cineva cu care vorbesc în fiecare seară.</p>
+        <div class="story-person">
+          <span class="story-avatar" style="background:#C9485F;">M.</span>
+          <div><div class="story-name">Maria, 58 ani</div><div class="story-loc">Iași</div></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-quote-mark">"</div>
+        <p>Mi-a plăcut că pot scrie despre mine, nu doar să pun o poză. Așa s-a văzut din prima cine se potrivește cu ce caut eu.</p>
+        <div class="story-person">
+          <span class="story-avatar" style="background:#E8544A;">I.</span>
+          <div><div class="story-name">Ion, 62 ani</div><div class="story-loc">București</div></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-quote-mark">"</div>
+        <p>Am simțit că e o aplicație făcută pentru mine, nu pentru nepoata mea. Literele mari și butoanele clare m-au făcut să nu mă mai blochez de la primul minut.</p>
+        <div class="story-person">
+          <span class="story-avatar" style="background:#D4A24C;">E.</span>
+          <div><div class="story-name">Elena, 54 ani</div><div class="story-loc">Cluj</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section class="section" id="siguranta">
+  <div class="section-narrow">
+    <div class="eyebrow">Siguranța ta</div>
+    <h2 class="section-title">Construit cu grijă, nu doar cu funcții</h2>
+    <p class="section-sub">Știm că escrocheriile online îi vizează mai des pe oamenii de peste 40 de ani. De aceea am pus protecția înainte de orice altă funcție.</p>
+
+    <div class="safety-row">
+      <div class="safety-list">
+        <div class="safety-item">
+          <div class="safety-num">1</div>
+          <div>
+            <h4>Detectare automată a mesajelor suspecte</h4>
+            <p>Sistemul nostru identifică mesaje care cer bani, transferuri bancare sau date financiare și le marchează pentru verificare, înainte să devină o problemă.</p>
+          </div>
+        </div>
+        <div class="safety-item">
+          <div class="safety-num">2</div>
+          <div>
+            <h4>Niciodată locația ta exactă</h4>
+            <p>Coordonatele tale sunt deformate cu câțiva kilometri înainte de a fi salvate. Nimeni — nici noi, nici alți utilizatori — nu poate afla adresa ta reală.</p>
+          </div>
+        </div>
+        <div class="safety-item">
+          <div class="safety-num">3</div>
+          <div>
+            <h4>Limite de trimitere pentru a opri spam-ul</h4>
+            <p>Conturile care trimit mesaje sau interese în masă sunt limitate automat — așa nu primești niciodată un val de mesaje suspecte dintr-o dată.</p>
+          </div>
+        </div>
+        <div class="safety-item">
+          <div class="safety-num">4</div>
+          <div>
+            <h4>Blocare definitivă, fără urme</h4>
+            <p>Când blochezi pe cineva, orice conversație și potrivire dintre voi se șterge automat. Persoana nu mai poate să te găsească din nou.</p>
+          </div>
+        </div>
+      </div>
+      <div class="safety-visual">
+        <h3>Nu suntem perfecți, dar suntem atenți</h3>
+        <p>Moderarea Duet combină verificări automate cu revizuire umană reală. Fiecare raport e citit de o persoană, nu doar procesat de un algoritm.</p>
+        <div class="safety-stat">
+          <div class="safety-stat-item">
+            <div class="num">&lt; 24h</div>
+            <div class="label">timp mediu de răspuns la raportări</div>
+          </div>
+          <div class="safety-stat-item">
+            <div class="num">100%</div>
+            <div class="label">conversații vizibile doar între potriviri reciproce</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="preturi">
+  <div class="section-narrow">
+    <div class="eyebrow center">Abonamente</div>
+    <h2 class="section-title center">Folosește Duet gratis. Plătește doar dacă vrei mai mult.</h2>
+    <p class="section-sub center">Descoperirea, potrivirile și mesajele sunt gratuite pentru oricine. Silver și Gold adaugă unelte pentru cei care vor un avantaj.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier free">Gratuit</div>
+        <h3>De bază</h3>
+        <div class="price-amount">0 RON</div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Profiluri și potriviri nelimitate</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Mesaje fără limită cu potrivirile tale</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Filtre de vârstă și distanță</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Raportare și blocare</li>
+        </ul>
+        <a href="#" class="price-cta">Începe gratuit</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier silver">Silver</div>
+        <h3>Vezi mai mult</h3>
+        <div class="price-old">49 RON/lună</div>
+        <div class="price-amount">15 RON <span>/lună</span></div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Tot din planul gratuit</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Vezi cine ți-a dat aprecieri</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Fără reclame în aplicație</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Anulezi oricând, fără reținere</li>
+        </ul>
+        <a href="#" class="price-cta">Alege Silver</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">Cel mai ales</div>
+        <div class="price-tier gold">Gold</div>
+        <h3>Profită la maxim</h3>
+        <div class="price-old">79 RON/lună</div>
+        <div class="price-amount">25 RON <span>/lună</span></div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Tot din planul Silver</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Profilul tău apare mai sus în căutări</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> 5 super-interese pe zi, prioritare</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Vezi cine ți-a vizitat profilul</li>
+        </ul>
+        <a href="#" class="price-cta gold-cta">Alege Gold</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="section-narrow">
+    <div class="eyebrow center">Întrebări frecvente</div>
+    <h2 class="section-title center">Tot ce vrei să știi înainte să începi</h2>
+    <p class="section-sub center">Dacă nu găsești răspunsul aici, scrie-ne direct — răspundem personal la fiecare mesaj.</p>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Trebuie să am cont de Facebook pentru a folosi Duet?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+        <div class="faq-answer">Nu. Poți să te conectezi cu Facebook, cu Google sau prin numărul tău de telefon. Alegi metoda cu care te simți cel mai confortabil — toate sunt la fel de sigure.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Cine îmi poate vedea profilul?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+        <div class="faq-answer">Doar persoanele din raza ta de distanță, de genul căutat de tine și care nu te-au blocat încă. Poți să-ți completezi profilul fără să fie obligatoriu — dar fără poză și descriere, alți oameni nu te vor vedea în lista lor de descoperiri.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Pot să șterg contul când vreau?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+        <div class="faq-answer">Da, oricând, din Profil → Setări → Șterge contul. Toate datele tale, inclusiv fotografiile și mesajele, sunt eliminate în termen de 30 de zile.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Ce fac dacă cineva îmi cere bani sau mă deranjează?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+        <div class="faq-answer">Apeși „Raportează" și apoi „Blochează" direct de pe profilul persoanei. Conversația dispare instant, iar raportul e revizuit manual de echipa noastră. Nu cerem și nu acceptăm niciodată bani din partea utilizatorilor.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Cât costă, de fapt?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+        <div class="faq-answer">Folosirea de bază — discovery, potriviri, mesaje — e gratuită pe viață. Silver (15 RON/lună) și Gold (25 RON/lună) adaugă funcții extra, dar nu sunt obligatorii pentru a găsi pe cineva.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Funcționează și pe iPhone, și pe Android?<span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></span></summary>
+        <div class="faq-answer">Da, Duet e disponibil pe ambele platforme. Profilul, mesajele și potrivirile tale se sincronizează automat, indiferent de telefonul pe care îl folosești.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="section" style="padding-top:20px;">
+  <div class="final-cta">
+    <h2>Următoarea poveste frumoasă poate începe astăzi</h2>
+    <p>Gratuit, simplu, fără presiune. Doar tu, în ritmul tău.</p>
+    <a href="#preturi" class="btn-primary">
+      Descarcă Duet acum
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:16px;height:16px;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg></span>
+          Duet
+        </div>
+        <p>O aplicație de cunoaștere pentru români peste 40 de ani, dezvoltată de Astro Developments în Iași.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Aplicația</h5>
+        <a href="#tour">Cum funcționează</a>
+        <a href="#siguranta">Siguranță</a>
+        <a href="#preturi">Abonamente</a>
+        <a href="#faq">Întrebări frecvente</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="#" onclick="showLegal('privacy')">Politica de Confidențialitate</a>
+        <a href="#" onclick="showLegal('terms')">Termeni și Condiții</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a>
+        <a href="#" onclick="showLegal('privacy')">Solicitare GDPR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Astro Developments — Costin Vlad. Toate drepturile rezervate.</span>
+      <span>Făcut cu grijă în Iași, România</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /main-content -->
+
+<!-- ============ LEGAL: PRIVACY POLICY ============ -->
+<div class="legal-page" id="legal-privacy">
+  <div class="wrap" style="padding:0;">
+    <a href="#" onclick="showMain()" class="legal-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Înapoi la pagina principală</a>
+    <h1>Politica de Confidențialitate — Duet</h1>
+    <div class="legal-meta"><strong>Versiunea:</strong> 1.0 &nbsp;·&nbsp; <strong>Data intrării în vigoare:</strong> 1 iulie 2026 &nbsp;·&nbsp; <strong>Operator de date:</strong> Astro Developments, reprezentat de Costin Vlad &nbsp;·&nbsp; <strong>E-mail:</strong> slime.match3@gmail.com</div>
+
+    <h2>1. Introducere</h2>
+    <p>Astro Developments („noi", „ne", „nostru"), cu reprezentantul său Costin Vlad, operează aplicația mobilă <strong>Duet</strong> — o platformă de cunoaștere și relații romantice destinată persoanelor cu vârsta de 40 de ani și peste, disponibilă pe iOS și Android.</p>
+    <p>Prezenta Politică de Confidențialitate descrie modul în care colectăm, utilizăm, stocăm și protejăm datele dumneavoastră cu caracter personal, în conformitate cu <strong>Regulamentul (UE) 2016/679</strong> al Parlamentului European și al Consiliului (GDPR) și cu <strong>Legea nr. 190/2018</strong> privind măsurile de punere în aplicare a GDPR în România.</p>
+    <p>Vă rugăm să citiți cu atenție acest document înainte de a utiliza aplicația Duet. Prin crearea unui cont și utilizarea serviciilor noastre, confirmați că ați citit și înțeles prezenta politică.</p>
+
+    <h2>2. Datele cu caracter personal pe care le colectăm</h2>
+    <h3>2.1 Date furnizate direct de dumneavoastră</h3>
+    <p>Atunci când creați un cont și utilizați aplicația Duet, colectăm următoarele categorii de date:</p>
+    <ul>
+      <li><strong>Identitate și profil:</strong> nume (sau prenume), vârstă, gen, orașul de reședință, o descriere personală (bio) și fotografii de profil;</li>
+      <li><strong>Preferințe:</strong> tipul de persoană căutat, interese personale (de exemplu: muzică, sport, călătorii);</li>
+      <li><strong>Date de autentificare:</strong> adresa de e-mail și/sau numărul de telefon, furnizate prin intermediul furnizorilor OAuth (Facebook, Google) sau prin autentificare cu OTP prin SMS;</li>
+      <li><strong>Comunicații:</strong> mesajele schimbate în cadrul aplicației cu utilizatorii cu care aveți o potrivire („match") confirmată;</li>
+      <li><strong>Date financiare:</strong> dacă alegeți un abonament Silver sau Gold, tranzacția este procesată exclusiv prin <strong>Apple App Store</strong> (In-App Purchase) sau <strong>Google Play Billing</strong>. Noi nu primim și nu stocăm datele cardului bancar sau alte date de plată — acestea rămân la Apple Inc. sau Google LLC.</li>
+    </ul>
+
+    <h3>2.2 Date colectate automat</h3>
+    <ul>
+      <li><strong>Localizare geografică aproximativă:</strong> cu permisiunea dumneavoastră expresă, determinăm poziția GPS la momentul conectării. Coordonatele exacte nu sunt niciodată stocate. Aplicăm un algoritm de „fuzzing" (adăugare de zgomot aleatoriu de ±3 km) înainte de a salva locația în baza de date, pentru a proteja adresa exactă a domiciliului. Localizarea este utilizată exclusiv pentru a calcula distanța față de alți utilizatori și pentru a afișa rezultate relevante;</li>
+      <li><strong>Date tehnice:</strong> adresa IP (la momentul autentificării, reținută temporar de Supabase), tipul dispozitivului, versiunea sistemului de operare și versiunea aplicației;</li>
+      <li><strong>Token FCM:</strong> un identificator de dispozitiv generat de Firebase Cloud Messaging, utilizat exclusiv pentru trimiterea notificărilor push.</li>
+    </ul>
+
+    <h3>2.3 Date pe care NU le colectăm</h3>
+    <p>Nu colectăm date de sănătate, date biometrice, date privind originea rasială sau etnică, opinii politice, convingeri religioase, date genetice sau date privind condamnările penale.</p>
+
+    <h2>3. Temeiul juridic al prelucrării (GDPR Art. 6)</h2>
+    <p>Prelucrăm datele dumneavoastră cu caracter personal pe baza următoarelor temeiuri juridice prevăzute la articolul 6 din GDPR:</p>
+    <table>
+      <tr><th>Categorie de prelucrare</th><th>Temei juridic</th></tr>
+      <tr><td>Crearea și gestionarea contului</td><td>Art. 6 alin. (1) lit. (b) — executarea contractului</td></tr>
+      <tr><td>Furnizarea funcționalităților de descoperire și mesagerie</td><td>Art. 6 alin. (1) lit. (b) — executarea contractului</td></tr>
+      <tr><td>Trimiterea notificărilor push</td><td>Art. 6 alin. (1) lit. (b) și lit. (a) — contract și consimțământ</td></tr>
+      <tr><td>Localizarea geografică aproximativă</td><td>Art. 6 alin. (1) lit. (a) — consimțământ explicit</td></tr>
+      <tr><td>Procesarea abonamentelor</td><td>Art. 6 alin. (1) lit. (b) — executarea contractului</td></tr>
+      <tr><td>Prevenirea fraudelor și asigurarea securității</td><td>Art. 6 alin. (1) lit. (f) — interes legitim</td></tr>
+      <tr><td>Respectarea obligațiilor legale</td><td>Art. 6 alin. (1) lit. (c) — obligație legală</td></tr>
+    </table>
+
+    <h2>4. Scopurile prelucrării datelor</h2>
+    <p>Utilizăm datele dumneavoastră exclusiv pentru:</p>
+    <ol>
+      <li><strong>Furnizarea serviciului Duet:</strong> crearea și menținerea contului, afișarea profilului altor utilizatori în funcție de criterii de compatibilitate, facilitarea comunicării între utilizatori cu potriviri mutuale;</li>
+      <li><strong>Personalizarea experienței:</strong> aplicarea filtrelor de preferință (vârstă, distanță, gen) conform setărilor alese de dumneavoastră;</li>
+      <li><strong>Notificări:</strong> informarea dumneavoastră cu privire la potriviri noi, mesaje primite și alte evenimente relevante;</li>
+      <li><strong>Siguranța platformei:</strong> detectarea și prevenirea comportamentelor abuzive, a conturilor false și a fraudelor de tip „romance scam";</li>
+      <li><strong>Gestionarea abonamentelor:</strong> verificarea statutului de abonat (Silver sau Gold) pentru deblocarea funcționalităților premium;</li>
+      <li><strong>Respectarea legii:</strong> răspunsul la solicitări legale emise de autorități competente din Uniunea Europeană sau din România.</li>
+    </ol>
+
+    <h2>5. Procesatori și terți autorizați</h2>
+    <p>Colaborăm cu următorii procesatori de date, cu care am încheiat sau vom încheia acorduri de prelucrare a datelor conform art. 28 GDPR:</p>
+
+    <h3>5.1 Supabase Inc.</h3>
+    <p><strong>Rol:</strong> furnizor de infrastructură backend (bază de date PostgreSQL, autentificare, stocare fișiere). <strong>Date procesate:</strong> toate datele de profil, fotografiile, mesajele, coordonatele geografice fuzzate, token-urile de sesiune. Politică: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
+
+    <h3>5.2 Google LLC — Firebase Cloud Messaging</h3>
+    <p><strong>Rol:</strong> furnizor de notificări push. <strong>Date procesate:</strong> token FCM al dispozitivului, conținutul notificărilor. Politică: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></p>
+
+    <h3>5.3 Meta Platforms Inc. — Facebook Login</h3>
+    <p><strong>Rol:</strong> furnizor de autentificare OAuth (opțional). <strong>Date procesate:</strong> adresa de e-mail și profilul public Facebook. Politică: <a href="https://www.facebook.com/policy.php" target="_blank" rel="noopener">facebook.com/policy</a></p>
+
+    <h3>5.4 Google LLC — Google Sign-In</h3>
+    <p><strong>Rol:</strong> furnizor de autentificare OAuth (opțional). <strong>Date procesate:</strong> adresa de e-mail și profilul Google de bază. Politică: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+
+    <h3>5.5 Apple Inc. — App Store In-App Purchase</h3>
+    <p><strong>Rol:</strong> procesator de plăți pentru abonamente pe iOS. Politică: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></p>
+
+    <h3>5.6 Google LLC — Google Play Billing</h3>
+    <p><strong>Rol:</strong> procesator de plăți pentru abonamente pe Android. Politică: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+
+    <h2>6. Transferuri internaționale de date</h2>
+    <p>Unii dintre procesatorii menționați mai sus (Supabase, Google, Meta) sunt stabiliți în Statele Unite ale Americii. Transferurile de date către SUA sunt efectuate pe baza <strong>Clauzelor Contractuale Standard (SCC)</strong> adoptate de Comisia Europeană, care asigură un nivel adecvat de protecție în conformitate cu art. 46 din GDPR.</p>
+
+    <h2>7. Perioada de retenție a datelor</h2>
+    <table>
+      <tr><th>Categorie de date</th><th>Perioadă de retenție</th></tr>
+      <tr><td>Datele de profil (nume, vârstă, fotografii etc.)</td><td>Pe durata contului + 30 de zile după ștergere</td></tr>
+      <tr><td>Mesajele în aplicație</td><td>Pe durata contului + 30 de zile după ștergere</td></tr>
+      <tr><td>Localizarea geografică fuzzată</td><td>Actualizată la fiecare autentificare; ștearsă odată cu contul</td></tr>
+      <tr><td>Jurnalele de autentificare (Supabase)</td><td>Maxim 90 de zile</td></tr>
+      <tr><td>Token FCM</td><td>Șters la dezinstalare sau la ștergerea contului</td></tr>
+      <tr><td>Date de abonament (ID tranzacție)</td><td>Maxim 7 ani, obligații fiscale</td></tr>
+      <tr><td>Date anonimizate (statistici)</td><td>Nelimitat</td></tr>
+    </table>
+
+    <h2>8. Localizarea geografică — protecția confidențialității</h2>
+    <p>Aplicația Duet solicită permisiunea de acces la localizare numai atunci când este necesar și numai în prim-plan:</p>
+    <ol>
+      <li><strong>Precizie redusă:</strong> solicitam localizare cu precizie redusă;</li>
+      <li><strong>Fuzzing ±3 km:</strong> coordonatele sunt modificate prin offset aleatoriu înainte de salvare;</li>
+      <li><strong>Afișare în bucketuri:</strong> altor utilizatori le este afișată doar distanța aproximativă, rotunjită la cel mai apropiat multiplu de 5 km;</li>
+      <li><strong>Fără tracking continuu:</strong> localizarea este actualizată numai la autentificare.</li>
+    </ol>
+
+    <h2>9. Măsuri de securitate</h2>
+    <ul>
+      <li><strong>Criptare în tranzit:</strong> HTTPS/TLS 1.2 sau superior;</li>
+      <li><strong>Criptare la repaus:</strong> datele stocate sunt criptate la nivel de disc;</li>
+      <li><strong>Politici de securitate la nivel de rând (RLS):</strong> fiecare utilizator accesează exclusiv propriile date;</li>
+      <li><strong>Autentificare cu token JWT</strong> cu durată limitată;</li>
+      <li><strong>Fără parole stocate:</strong> autentificare exclusiv OAuth sau OTP prin SMS.</li>
+    </ul>
+    <p>În cazul unui incident de securitate, vom notifica ANSPDCP în termen de <strong>72 de ore</strong> de la descoperire, conform art. 33-34 GDPR.</p>
+
+    <h2>10. Drepturile dumneavoastră conform GDPR</h2>
+    <p>Beneficiați de: dreptul de acces (Art. 15), dreptul la rectificare (Art. 16), dreptul la ștergere (Art. 17), dreptul la restricționarea prelucrării (Art. 18), dreptul la portabilitatea datelor (Art. 20), dreptul la opoziție (Art. 21) și dreptul de a retrage consimțământul oricând.</p>
+    <p>Trimiteți o solicitare la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a> cu subiectul „Solicitare GDPR". Răspundem în maximum 30 de zile calendaristice.</p>
+
+    <h2>11. Confidențialitatea minorilor</h2>
+    <p>Aplicația Duet este destinată exclusiv persoanelor cu vârsta de 18 ani și peste. Dacă aflăm că un utilizator are mai puțin de 18 ani, vom șterge imediat contul și toate datele asociate.</p>
+
+    <h2>12. Cookie-uri și tehnologii de urmărire</h2>
+    <p>Aplicația Duet nu utilizează cookie-uri tradiționale. Utilizăm exclusiv stocarea locală a dispozitivului pentru preferințe de filtrare și token-uri de sesiune.</p>
+
+    <h2>13. Modificări ale Politicii de Confidențialitate</h2>
+    <p>Orice modificare semnificativă va fi comunicată prin notificare push, banner în aplicație și actualizarea datei de la antet.</p>
+
+    <h2>14. Legea aplicabilă</h2>
+    <p>Prezenta politică este guvernată de legislația română și de dreptul Uniunii Europene, în special Regulamentul (UE) 2016/679 (GDPR) și Legea nr. 190/2018.</p>
+
+    <h2>15. Date de contact</h2>
+    <p><strong>Operator de date:</strong> Astro Developments<br><strong>Reprezentant:</strong> Costin Vlad<br><strong>E-mail:</strong> <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a></p>
+
+    <h2>16. Dreptul de a depune o plângere la ANSPDCP</h2>
+    <p>Dacă considerați că prelucrarea datelor dumneavoastră încalcă GDPR, aveți dreptul de a depune o plângere la:</p>
+    <p><strong>Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</strong><br>
+    B-dul G-ral. Gheorghe Magheru nr. 28-30, Sector 1, 010336 București<br>
+    Telefon: +40 31 805 9211 &nbsp;·&nbsp; E-mail: anspdcp@dataprotection.ro &nbsp;·&nbsp; Website: <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a></p>
+
+    <hr class="legal-divider">
+    <p style="font-size:13.5px;">Ultima actualizare: 1 iulie 2026 · © 2026 Astro Developments. Toate drepturile rezervate.</p>
+  </div>
+</div>
+
+<!-- ============ LEGAL: TERMS OF SERVICE ============ -->
+<div class="legal-page" id="legal-terms">
+  <div class="wrap" style="padding:0;">
+    <a href="#" onclick="showMain()" class="legal-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Înapoi la pagina principală</a>
+    <h1>Termeni și Condiții de Utilizare — Duet</h1>
+    <div class="legal-meta"><strong>Versiunea:</strong> 1.0 &nbsp;·&nbsp; <strong>Data intrării în vigoare:</strong> 1 iulie 2026 &nbsp;·&nbsp; <strong>Operator:</strong> Astro Developments, reprezentat de Costin Vlad &nbsp;·&nbsp; <strong>E-mail:</strong> slime.match3@gmail.com</div>
+
+    <h2>1. Acceptarea Termenilor</h2>
+    <p>Prin descărcarea, instalarea sau utilizarea aplicației mobile <strong>Duet</strong> („Aplicația", „Serviciul"), declarați că ați citit, ați înțeles și sunteți de acord cu prezentele Termeni și Condiții de Utilizare. Dacă nu sunteți de acord, nu utilizați Aplicația.</p>
+    <p>Duet este o platformă de cunoaștere și relații romantice dezvoltată și operată de <strong>Astro Developments</strong>, cu reprezentantul Costin Vlad, România. Prezentul document constituie un acord juridic obligatoriu, guvernat de dreptul român și de legislația relevantă a Uniunii Europene.</p>
+
+    <h2>2. Eligibilitate</h2>
+    <h3>2.1 Vârsta minimă</h3>
+    <p>Aplicația Duet este destinată exclusiv persoanelor cu vârsta de <strong>18 ani împliniți</strong> sau mai mult. Nu permitem accesul minorilor sub nicio circumstanță; dacă descoperim un utilizator sub 18 ani, contul este suspendat și șters imediat.</p>
+    <h3>2.2 Capacitate juridică</h3>
+    <p>Trebuie să aveți capacitate juridică deplină pentru a încheia un contract valabil conform legislației române.</p>
+    <h3>2.3 Restricții geografice</h3>
+    <p>Serviciul este disponibil în România și, în general, în statele membre UE. Ne rezervăm dreptul de a restricționa accesul din alte jurisdicții.</p>
+
+    <h2>3. Crearea Contului și Autentificarea</h2>
+    <p>Puteți crea un cont prin Facebook Login, Google Sign-In sau autentificare prin SMS (OTP). Sunteți unic responsabil pentru menținerea confidențialității acreditărilor și pentru toate activitățile din contul dumneavoastră. Un singur utilizator poate deține un singur cont activ. Vă angajați să furnizați informații exacte, complete și actuale.</p>
+
+    <h2>4. Regulile de Conduită ale Utilizatorului</h2>
+    <h3>4.1 Comportament respectuos</h3>
+    <p>Tratați toți utilizatorii cu respect și demnitate. Nu adresați mesaje jignitoare, obscene, amenințătoare sau hărțuitoare. Nu desfășurați hărțuire sau urmărire obsesivă.</p>
+    <h3>4.2 Autenticitatea identității</h3>
+    <p>Utilizați exclusiv fotografii reale ale dumneavoastră. Nu pretindeți altă identitate. Nu creați profiluri multiple.</p>
+    <h3>4.3 Interacțiuni financiare</h3>
+    <p>Nu solicitați și nu acceptați bani, transferuri, criptomonede sau alte beneficii materiale de la alți utilizatori. Raportați imediat orice solicitare financiară.</p>
+    <h3>4.4 Utilizare comercială interzisă</h3>
+    <p>Nu promovați produse sau servicii prin profil sau mesaje. Nu folosiți Serviciul pentru spam sau marketing direct.</p>
+
+    <h2>5. Activități Interzise</h2>
+    <p><strong>Escrocherii romantice (Romance Scams):</strong> constituie fraudă conform Codului Penal Român (art. 244) și vor fi raportate autorităților.</p>
+    <p><strong>Catfishing:</strong> crearea unui profil fals sau utilizarea fotografiilor altora fără consimțământ este interzisă.</p>
+    <p><strong>Solicitarea de servicii sexuale:</strong> interzisă și poate constitui infracțiune.</p>
+    <p><strong>Conținut ilegal:</strong> nuditate, material pornografic, conținut care încurajează violența sau discriminarea, malware, activități ilegale.</p>
+    <p><strong>Inginerie inversă și abuz tehnic:</strong> interzisă decompilarea, scraping-ul de date sau supraîncărcarea infrastructurii noastre.</p>
+
+    <h2>6. Conținut Generat de Utilizatori — Proprietate și Licență</h2>
+    <p>Dumneavoastră dețineți toate drepturile asupra conținutului încărcat. Prin încărcare, acordați Astro Developments o licență neexclusivă, gratuită, limitată pentru a stoca, reproduce și afișa conținutul exclusiv în scopul furnizării Serviciului. Licența nu include utilizare în scopuri de marketing fără acordul dumneavoastră expres și expiră la ștergerea contului.</p>
+
+    <h2>7. Raportare și Blocare</h2>
+    <p>Puteți raporta profile pentru conținut ofensator, profil fals, spam sau alt motiv. Puteți bloca utilizatori, ceea ce ascunde profilurile reciproc și șterge automat orice match existent. Duet este o platformă cu moderare reactivă; răspunderea pentru comportamentul altor utilizatori revine exclusiv acestora.</p>
+
+    <h2>8. Abonamente — Silver și Gold</h2>
+    <p><strong>Silver:</strong> acces la lista celor care ți-au dat like și descoperire extinsă. <strong>Gold:</strong> include Silver plus „Super-interes" și statistici avansate.</p>
+    <p>Plata se efectuează exclusiv prin Apple App Store sau Google Play Billing. Astro Developments nu procesează date de plată. Abonamentele se reînnoiesc automat, cu excepția anulării cu cel puțin <strong>24 de ore</strong> înainte de reînnoire. Anularea: iOS — Setări → Abonamente → Duet; Android — Google Play Store → Plăți și abonamente → Duet.</p>
+    <p>Nu se oferă rambursări proprii, în conformitate cu politicile platformelor de distribuție. Modificările de preț vor fi comunicate cu cel puțin <strong>30 de zile</strong> înainte.</p>
+
+    <h2>9. Suspendarea și Încetarea Contului</h2>
+    <p>Puteți șterge contul oricând din Profil → Setări → Șterge cont. Ne rezervăm dreptul de a suspenda sau șterge contul pentru încălcarea Termenilor, activități frauduloase, informații false, hărțuire sau obligații legale. La ștergere, abonamentele active trebuie anulate separat prin Apple/Google.</p>
+
+    <h2>10. Proprietate Intelectuală</h2>
+    <p>Toate elementele Aplicației care nu constituie conținut generat de utilizatori sunt proprietatea exclusivă a Astro Developments. Reproducerea sau utilizarea comercială fără acord scris este interzisă.</p>
+
+    <h2>11. Declinarea Garanțiilor</h2>
+    <p>Serviciul este furnizat „ca atare", fără garanții privind funcționarea neîntreruptă, succesul romantic sau comportamentul altor utilizatori. Utilizați Serviciul pe propria răspundere.</p>
+
+    <h2>12. Limitarea Răspunderii</h2>
+    <p>Astro Developments nu va fi răspunzătoare pentru daune indirecte, incidentale sau consecvente. Răspunderea totală cumulată nu va depăși suma plătită în ultimele 3 luni sau 50 RON, dacă nu ați efectuat plăți. Limitarea nu se aplică în cazuri de dol, culpă gravă sau prejudicii fizice.</p>
+
+    <h2>13. Soluționarea Disputelor și Legea Aplicabilă</h2>
+    <p>Contactați-ne mai întâi la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a> pentru soluționare amiabilă. Termenii sunt guvernați de dreptul român. Disputele nesolutionate amiabil vor fi supuse instanțelor competente din România. Consumatorii UE pot folosi platforma SOL: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
+
+    <h2>14. Forța Majoră</h2>
+    <p>Astro Developments nu va fi răspunzătoare pentru întârzieri cauzate de evenimente de forță majoră, inclusiv întreruperi ale serviciilor terțe (Supabase, Firebase, Apple, Google).</p>
+
+    <h2>15. Modificări ale Termenilor</h2>
+    <p>Modificările semnificative vor fi comunicate cu cel puțin <strong>15 zile</strong> înainte, prin notificare push sau mesaj în aplicație. Continuarea utilizării constituie acceptare.</p>
+
+    <h2>16. Dispoziții Finale</h2>
+    <p>Dacă o prevedere e declarată nulă, celelalte rămân în vigoare. Nerenunțarea la o prevedere nu constituie renunțare permanentă. Prezentele Termeni, împreună cu Politica de Confidențialitate, constituie acordul integral dintre dumneavoastră și Astro Developments.</p>
+
+    <h2>17. Date de Contact</h2>
+    <p><strong>Operator:</strong> Astro Developments<br><strong>Reprezentant:</strong> Costin Vlad<br><strong>E-mail:</strong> <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a></p>
+    <p>Răspundem la toate solicitările în termen de maximum 10 zile lucrătoare.</p>
+
+    <hr class="legal-divider">
+    <p style="font-size:13.5px;">Ultima actualizare: 1 iulie 2026 · © 2026 Astro Developments — Costin Vlad. Toate drepturile rezervate.</p>
+  </div>
+</div>
+
+<script>
+  function showLegal(which) {
+    document.getElementById('mainContent').classList.add('hidden');
+    document.getElementById('legal-privacy').classList.remove('active');
+    document.getElementById('legal-terms').classList.remove('active');
+    document.getElementById('legal-' + which).classList.add('active');
+    window.scrollTo(0, 0);
+    history.pushState(null, '', '#' + which);
+  }
+  function showMain() {
+    document.getElementById('mainContent').classList.remove('hidden');
+    document.getElementById('legal-privacy').classList.remove('active');
+    document.getElementById('legal-terms').classList.remove('active');
+    window.scrollTo(0, 0);
+    history.pushState(null, '', '#home');
+  }
+  // Support direct linking to /#privacy or /#terms
+  window.addEventListener('DOMContentLoaded', function() {
+    const hash = window.location.hash.replace('#', '');
+    if (hash === 'privacy' || hash === 'terms') {
+      showLegal(hash);
+    }
+  });
+</script>
+
+</body>
+</html>
