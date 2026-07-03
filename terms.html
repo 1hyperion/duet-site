@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termeni și Condiții — Duet</title>
+<meta name="description" content="Termeni și Condiții pentru aplicația Duet, dezvoltată de Astro Developments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --cream-deep: #F2EAE0;
+    --ink: #2B1810;
+    --ink-soft: #6B5A4E;
+    --coral: #E8544A;
+    --coral-deep: #C73D34;
+    --berry: #C9485F;
+    --gold: #D4A24C;
+    --gold-deep: #B8862F;
+    --line: rgba(43, 24, 16, 0.12);
+    --paper: #FFFFFF;
+    --shadow-soft: 0 30px 60px -20px rgba(43, 24, 16, 0.18);
+    --shadow-tight: 0 8px 24px -8px rgba(43, 24, 16, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Figtree', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible, .tab:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  /* ============ TEXTURE BACKDROP ============ */
+  .grain-bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle at 1px 1px, rgba(43,24,16,0.035) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250, 246, 240, 0.86);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; max-width: 1180px; margin: 0 auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', serif; font-weight: 700; font-size: 22px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(155deg, var(--coral), var(--coral-deep));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px -2px rgba(232, 84, 74, 0.45);
+  }
+  .brand-mark svg { width: 17px; height: 17px; }
+  .nav-links { display: flex; gap: 36px; font-size: 15px; font-weight: 600; }
+  .nav-links a { color: var(--ink-soft); transition: color 0.2s; position: relative; }
+  .nav-links a:hover { color: var(--coral-deep); }
+  .nav-cta {
+    background: var(--ink); color: var(--cream);
+    padding: 11px 22px; border-radius: 100px; font-weight: 700; font-size: 14px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); background: var(--coral-deep); }
+  .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .nav-mobile-toggle svg { width: 24px; height: 24px; color: var(--ink); }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .nav-mobile-toggle { display: block; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: 96px 32px 60px;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--paper); border: 1px solid var(--line);
+    padding: 7px 16px; border-radius: 100px; font-size: 13px; font-weight: 700;
+    color: var(--coral-deep); margin-bottom: 28px; box-shadow: var(--shadow-tight);
+  }
+  .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+  .hero h1 {
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.04;
+    margin-bottom: 26px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--coral-deep);
+    background: linear-gradient(120deg, transparent 0%, transparent 4%, rgba(232,84,74,0.16) 4%, rgba(232,84,74,0.16) 96%, transparent 96%);
+    padding: 0 2px;
+  }
+  .hero-sub {
+    font-size: 19px; color: var(--ink-soft); max-width: 480px; margin-bottom: 38px;
+    line-height: 1.55;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
+  .btn-primary {
+    background: var(--coral); color: white;
+    padding: 16px 30px; border-radius: 100px; font-weight: 700; font-size: 16px;
+    box-shadow: 0 16px 32px -10px rgba(232, 84, 74, 0.55);
+    transition: transform 0.2s, box-shadow 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 36px -10px rgba(232, 84, 74, 0.65); }
+  .btn-ghost {
+    background: transparent; color: var(--ink); border: 1.5px solid var(--line);
+    padding: 16px 28px; border-radius: 100px; font-weight: 700; font-size: 16px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--ink); background: var(--paper); }
+
+  .hero-proof { display: flex; align-items: center; gap: 14px; }
+  .proof-stack { display: flex; }
+  .proof-stack span {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2.5px solid var(--cream);
+    margin-left: -10px; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: white;
+  }
+  .proof-stack span:nth-child(1) { background: #C9485F; margin-left: 0; }
+  .proof-stack span:nth-child(2) { background: #E8544A; }
+  .proof-stack span:nth-child(3) { background: #D4A24C; }
+  .hero-proof-text { font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+  .hero-proof-text strong { color: var(--ink); }
+
+  /* Hero phone showcase */
+  .hero-visual { position: relative; display: flex; justify-content: center; }
+  .phone-frame {
+    position: relative; width: 290px;
+    border-radius: 42px; padding: 12px;
+    background: linear-gradient(165deg, #3a2218, #1a0f0a);
+    box-shadow: var(--shadow-soft), inset 0 2px 4px rgba(255,255,255,0.08);
+    transform: rotate(-3deg);
+  }
+  .phone-notch {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 22px; background: #1a0f0a; border-radius: 0 0 16px 16px; z-index: 5;
+  }
+  .phone-screen {
+    border-radius: 32px; overflow: hidden; aspect-ratio: 760/1647; background: var(--ink);
+  }
+  .phone-screen img { width: 100%; display: block; }
+  .hero-deco-1 {
+    position: absolute; top: -8%; right: -6%; width: 130px; height: 130px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(212,162,76,0.35), transparent 70%);
+    filter: blur(6px); z-index: -1;
+  }
+  .hero-deco-2 {
+    position: absolute; bottom: 6%; left: -10%; width: 160px; height: 160px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(201,72,95,0.22), transparent 70%);
+    filter: blur(10px); z-index: -1;
+  }
+  .floating-heart {
+    position: absolute; color: var(--coral); opacity: 0.55;
+    animation: float 7s ease-in-out infinite;
+  }
+  .floating-heart.h1 { top: 6%; left: -2%; font-size: 26px; animation-delay: 0s; }
+  .floating-heart.h2 { top: 58%; right: -4%; font-size: 20px; animation-delay: 2.4s; color: var(--gold); }
+  .floating-heart.h3 { bottom: 4%; left: 14%; font-size: 16px; animation-delay: 4.6s; color: var(--berry); }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(8deg); }
+  }
+
+  @media (max-width: 880px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+    .hero-ctas { justify-content: center; }
+    .hero-proof { justify-content: center; }
+    .hero-visual { margin-top: 20px; }
+    .phone-frame { transform: rotate(0deg); width: 250px; }
+  }
+
+  /* ============ TRUST STRIP ============ */
+  .trust-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--cream-deep);
+    padding: 22px 32px;
+  }
+  .trust-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+  .trust-item svg { width: 18px; height: 18px; color: var(--coral-deep); flex-shrink: 0; }
+
+  /* ============ SECTION HEADERS ============ */
+  .section { padding: 100px 32px; }
+  .section-narrow { max-width: 1180px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--coral-deep); margin-bottom: 14px;
+  }
+  .section-title { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; margin-bottom: 18px; max-width: 680px; }
+  .section-sub { font-size: 17px; color: var(--ink-soft); max-width: 540px; margin-bottom: 56px; line-height: 1.6; }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  /* ============ APP TOUR — alternating showcase ============ */
+  .tour-row {
+    display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: center;
+    margin-bottom: 110px;
+  }
+  .tour-row:last-child { margin-bottom: 0; }
+  .tour-row.reverse { grid-template-columns: 1.15fr 0.85fr; }
+  .tour-row.reverse .tour-visual { order: 2; }
+  .tour-num { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; color: var(--coral); margin-bottom: 16px; letter-spacing: 0.04em; }
+  .tour-row h3 { font-size: clamp(24px, 2.6vw, 32px); margin-bottom: 16px; line-height: 1.2; }
+  .tour-row p { font-size: 16px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 24px; }
+  .tour-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tour-pill {
+    background: var(--paper); border: 1px solid var(--line); padding: 8px 16px;
+    border-radius: 100px; font-size: 13px; font-weight: 600; color: var(--ink-soft);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tour-pill svg { width: 13px; height: 13px; color: var(--coral); }
+
+  .tour-visual { display: flex; justify-content: center; }
+  .device-card {
+    width: 280px; border-radius: 36px; padding: 10px;
+    background: linear-gradient(165deg, #3a2218, #1a0f0a);
+    box-shadow: var(--shadow-soft);
+  }
+  .device-card .screen { border-radius: 28px; overflow: hidden; }
+  .device-card .screen img { width: 100%; display: block; }
+
+  @media (max-width: 880px) {
+    .tour-row, .tour-row.reverse { grid-template-columns: 1fr; text-align: center; gap: 36px; }
+    .tour-row.reverse .tour-visual { order: 0; }
+    .tour-pills { justify-content: center; }
+    .tour-row p { margin-left: auto; margin-right: auto; }
+  }
+
+  /* ============ WHY 40+ — feature grid ============ */
+  .feature-section { background: var(--ink); color: var(--cream); }
+  .feature-section .eyebrow { color: var(--gold); }
+  .feature-section .section-title { color: var(--cream); }
+  .feature-section .section-sub { color: rgba(250,246,240,0.62); }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(250,246,240,0.1); border-radius: 24px; overflow: hidden; }
+  .feature-card { background: #241108; padding: 36px 30px; transition: background 0.25s; }
+  .feature-card:hover { background: #2e150c; }
+  .feature-icon {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: rgba(232,84,74,0.18); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .feature-icon svg { width: 22px; height: 22px; color: var(--coral); }
+  .feature-card h4 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--cream); }
+  .feature-card p { font-size: 14.5px; color: rgba(250,246,240,0.58); line-height: 1.6; }
+
+  @media (max-width: 880px) { .feature-grid { grid-template-columns: 1fr; } }
+
+  /* ============ PRICING ============ */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .price-card {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 26px;
+    padding: 36px 30px; position: relative; transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-tight); }
+  .price-card.featured {
+    border-color: var(--gold-deep);
+    background: linear-gradient(165deg, #FFF8EA, #FCEFD2);
+    box-shadow: 0 24px 48px -16px rgba(212,162,76,0.4);
+  }
+  .price-badge {
+    position: absolute; top: -13px; left: 30px;
+    background: var(--gold-deep); color: white; font-size: 12px; font-weight: 800;
+    padding: 5px 14px; border-radius: 100px; letter-spacing: 0.03em;
+  }
+  .price-tier { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px; }
+  .price-tier.free { color: var(--ink-soft); }
+  .price-tier.silver { color: #8A8A8A; }
+  .price-tier.gold { color: var(--gold-deep); }
+  .price-card h3 { font-size: 26px; margin-bottom: 4px; }
+  .price-amount { font-size: 38px; font-weight: 700; margin: 14px 0 4px; }
+  .price-amount span { font-size: 16px; font-weight: 500; color: var(--ink-soft); }
+  .price-old { font-size: 14px; color: var(--ink-soft); text-decoration: line-through; margin-bottom: 18px; }
+  .price-list { list-style: none; margin: 22px 0 28px; display: flex; flex-direction: column; gap: 12px; }
+  .price-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; color: var(--ink-soft); }
+  .price-list li svg { width: 16px; height: 16px; color: var(--coral); margin-top: 2px; flex-shrink: 0; }
+  .price-cta {
+    display: block; text-align: center; padding: 13px; border-radius: 100px;
+    font-weight: 700; font-size: 15px; border: 1.5px solid var(--ink); color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .price-cta:hover { background: var(--ink); color: var(--cream); }
+  .price-cta.gold-cta { background: var(--gold-deep); border-color: var(--gold-deep); color: white; }
+  .price-cta.gold-cta:hover { background: #9c7126; }
+
+  @media (max-width: 880px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+  /* ============ TESTIMONIAL / STORY STRIP ============ */
+  .story-section { background: var(--cream-deep); }
+  .story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .story-card {
+    background: var(--paper); border-radius: 22px; padding: 32px;
+    border: 1px solid var(--line); position: relative;
+  }
+  .story-quote-mark { font-family: 'Fraunces', serif; font-size: 60px; color: var(--coral); opacity: 0.22; line-height: 0.5; margin-bottom: 8px; }
+  .story-card p { font-size: 15.5px; line-height: 1.6; color: var(--ink); margin-bottom: 22px; font-style: italic; }
+  .story-person { display: flex; align-items: center; gap: 12px; }
+  .story-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 14px; flex-shrink: 0; }
+  .story-name { font-weight: 700; font-size: 14.5px; }
+  .story-loc { font-size: 13px; color: var(--ink-soft); }
+
+  @media (max-width: 880px) { .story-grid { grid-template-columns: 1fr; } }
+
+  /* ============ SAFETY ============ */
+  .safety-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .safety-list { display: flex; flex-direction: column; gap: 26px; }
+  .safety-item { display: flex; gap: 18px; }
+  .safety-num {
+    width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--coral);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--coral-deep);
+    flex-shrink: 0; font-family: 'Fraunces', serif; font-size: 16px;
+  }
+  .safety-item h4 { font-size: 17px; margin-bottom: 6px; }
+  .safety-item p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+  .safety-visual {
+    background: linear-gradient(160deg, var(--coral) 0%, var(--berry) 100%);
+    border-radius: 28px; padding: 48px 40px; color: white; position: relative; overflow: hidden;
+  }
+  .safety-visual::before {
+    content: ''; position: absolute; top: -40%; right: -30%; width: 280px; height: 280px;
+    border-radius: 50%; background: rgba(255,255,255,0.08);
+  }
+  .safety-visual h3 { color: white; font-size: 26px; margin-bottom: 14px; position: relative; }
+  .safety-visual p { color: rgba(255,255,255,0.88); font-size: 15.5px; line-height: 1.65; margin-bottom: 28px; position: relative; }
+  .safety-stat { display: flex; gap: 28px; position: relative; }
+  .safety-stat-item .num { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 700; }
+  .safety-stat-item .label { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 2px; }
+
+  @media (max-width: 880px) { .safety-row { grid-template-columns: 1fr; } }
+
+  /* ============ FAQ ============ */
+  .faq-list { display: flex; flex-direction: column; gap: 14px; max-width: 760px; margin: 0 auto; }
+  .faq-item {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; transition: border-color 0.2s;
+  }
+  .faq-item[open] { border-color: var(--coral); }
+  .faq-item summary {
+    padding: 22px 26px; cursor: pointer; font-weight: 700; font-size: 16px;
+    display: flex; justify-content: space-between; align-items: center; list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .icon {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--cream-deep);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: 16px;
+    transition: transform 0.25s, background 0.25s;
+  }
+  .faq-item[open] summary .icon { background: var(--coral); transform: rotate(45deg); }
+  .faq-item[open] summary .icon svg { stroke: white; }
+  .faq-item summary .icon svg { width: 14px; height: 14px; stroke: var(--ink); }
+  .faq-answer { padding: 0 26px 24px; font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {
+    background: linear-gradient(150deg, #2B1810, #1a0f0a);
+    color: var(--cream); text-align: center; border-radius: 36px;
+    padding: 80px 40px; position: relative; overflow: hidden; margin: 0 32px;
+  }
+  .final-cta::before, .final-cta::after {
+    content: ''; position: absolute; border-radius: 50%; pointer-events: none;
+  }
+  .final-cta::before { top: -20%; left: -10%; width: 320px; height: 320px; background: radial-gradient(circle, rgba(232,84,74,0.28), transparent 70%); }
+  .final-cta::after { bottom: -30%; right: -8%; width: 360px; height: 360px; background: radial-gradient(circle, rgba(212,162,76,0.22), transparent 70%); }
+  .final-cta h2 { color: var(--cream); font-size: clamp(30px, 4vw, 46px); margin-bottom: 18px; position: relative; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .final-cta p { color: rgba(250,246,240,0.68); font-size: 17px; margin-bottom: 36px; position: relative; }
+  .final-cta .btn-primary { font-size: 17px; padding: 18px 36px; position: relative; }
+
+  /* ============ FOOTER ============ */
+  .footer { padding: 64px 32px 36px; }
+  .footer-inner { max-width: 1180px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand .brand { margin-bottom: 14px; }
+  .footer-brand p { font-size: 14px; color: var(--ink-soft); max-width: 260px; line-height: 1.6; }
+  .footer-col h5 { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 14.5px; color: var(--ink); margin-bottom: 11px; transition: color 0.2s; font-weight: 500; }
+  .footer-col a:hover { color: var(--coral-deep); }
+  .footer-bottom {
+    border-top: 1px solid var(--line); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: 13.5px; color: var(--ink-soft);
+  }
+
+  @media (max-width: 880px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .final-cta { margin: 0 16px; padding: 60px 24px; }
+  }
+
+  /* ============ LEGAL PAGES (hidden by default, shown via hash routing) ============ */
+  .legal-page { display: none; padding: 140px 32px 100px; max-width: 760px; margin: 0 auto; }
+  .legal-page.active { display: block; }
+  .main-content.hidden { display: none; }
+  .legal-page h1 { font-size: 36px; margin-bottom: 8px; }
+  .legal-meta { font-size: 14px; color: var(--ink-soft); margin-bottom: 48px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .legal-page h2 { font-size: 22px; margin-top: 44px; margin-bottom: 16px; }
+  .legal-page h3 { font-size: 17px; margin-top: 26px; margin-bottom: 10px; font-family: 'Figtree', sans-serif; font-weight: 700; }
+  .legal-page p { font-size: 15.5px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 14px; }
+  .legal-page p strong, .legal-page li strong { color: var(--ink); }
+  .legal-page ul, .legal-page ol { margin: 0 0 16px 20px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.75; }
+  .legal-page li { margin-bottom: 8px; }
+  .legal-page a { color: var(--coral-deep); font-weight: 600; text-decoration: underline; }
+  .legal-page table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14.5px; }
+  .legal-page th, .legal-page td { border: 1px solid var(--line); padding: 10px 14px; text-align: left; color: var(--ink-soft); }
+  .legal-page th { background: var(--cream-deep); color: var(--ink); font-weight: 700; }
+  .legal-back { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--coral-deep); margin-bottom: 32px; font-size: 14.5px; }
+  .legal-back svg { width: 16px; height: 16px; }
+  .legal-divider { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
+
+  /* Mobile nav drawer */
+  .mobile-drawer {
+    position: fixed; inset: 0; background: var(--cream); z-index: 100;
+    display: none; flex-direction: column; padding: 28px 32px;
+  }
+  .mobile-drawer.open { display: flex; }
+  .mobile-drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; }
+  .mobile-drawer a { font-size: 22px; font-weight: 700; font-family: 'Fraunces', serif; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .mobile-drawer .nav-cta { margin-top: 24px; text-align: center; display: block; }
+  .close-drawer { background: none; border: none; cursor: pointer; }
+  .close-drawer svg { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+
+
+<div class="grain-bg"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg>
+      </span>
+      Duet
+    </a>
+    <div class="nav-links">
+      <a href="index.html#tour">Cum funcționează</a>
+      <a href="index.html#siguranta">Siguranță</a>
+      <a href="index.html#preturi">Abonamente</a>
+      <a href="index.html#faq">Întrebări</a>
+    </div>
+    <a href="index.html#preturi" class="nav-cta">Descarcă Duet</a>
+    <button class="nav-mobile-toggle" onclick="document.getElementById('drawer').classList.add('open')" aria-label="Deschide meniul">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-drawer" id="drawer">
+  <div class="mobile-drawer-top">
+    <span class="brand" style="font-size:20px;"><span class="brand-mark" style="width:28px;height:28px;"><svg viewBox="0 0 24 24" fill="white" style="width:14px;height:14px;"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg></span>Duet</span>
+    <button class="close-drawer" onclick="document.getElementById('drawer').classList.remove('open')" aria-label="Închide meniul">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="index.html#tour" onclick="document.getElementById('drawer').classList.remove('open')">Cum funcționează</a>
+  <a href="index.html#siguranta" onclick="document.getElementById('drawer').classList.remove('open')">Siguranță</a>
+  <a href="index.html#preturi" onclick="document.getElementById('drawer').classList.remove('open')">Abonamente</a>
+  <a href="index.html#faq" onclick="document.getElementById('drawer').classList.remove('open')">Întrebări</a>
+  <a href="index.html#preturi" class="nav-cta" onclick="document.getElementById('drawer').classList.remove('open')">Descarcă Duet</a>
+</div>
+
+<div class="legal-page active">
+  <div class="wrap" style="padding:0;">
+    <a href="index.html" class="legal-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Înapoi la pagina principală</a>
+    <h1>Termeni și Condiții de Utilizare — Duet</h1>
+    <div class="legal-meta"><strong>Versiunea:</strong> 1.1 &nbsp;·&nbsp; <strong>Data intrării în vigoare:</strong> 3 iulie 2026 &nbsp;·&nbsp; <strong>Operator:</strong> Astro Developments &nbsp;·&nbsp; <strong>E-mail:</strong> slime.match3@gmail.com</div>
+
+    <h2>1. Acceptarea Termenilor</h2>
+    <p>Prin descărcarea, instalarea sau utilizarea aplicației mobile <strong>Duet</strong> („Aplicația", „Serviciul"), declarați că ați citit, ați înțeles și sunteți de acord cu prezentele Termeni și Condiții de Utilizare („Termenii"). Dacă nu sunteți de acord cu oricare dintre prevederile acestui document, nu utilizați Aplicația.</p>
+    <p>Duet este o platformă de cunoaștere și relații romantice dezvoltată și operată de <strong>Astro Developments</strong>, România. Serviciul este oferit utilizatorilor care îndeplinesc condițiile de eligibilitate descrise mai jos.</p>
+    <p>Prezentul document constituie un acord juridic obligatoriu între dumneavoastră, în calitate de utilizator, și Astro Developments, în calitate de operator al Serviciului. Termenii sunt guvernați de <strong>dreptul român</strong> și de legislația relevantă a Uniunii Europene.</p>
+
+    <h2>2. Eligibilitate</h2>
+    <h3>2.1 Vârsta minimă</h3>
+    <p>Aplicația Duet este destinată <strong>exclusiv persoanelor cu vârsta de 18 ani împliniți</strong> sau mai mult. Prin crearea unui cont, confirmați că aveți cel puțin 18 ani. Deși platforma este orientată cultural spre publicul de 40+, accesul nu este restricționat tehnic persoanelor cu vârsta cuprinsă între 18 și 39 de ani.</p>
+    <p>Nu permitem accesul minorilor sub nicio circumstanță. Dacă descoperim că un utilizator are mai puțin de 18 ani, vom suspenda și șterge imediat contul, fără notificare prealabilă.</p>
+    <h3>2.2 Capacitate juridică</h3>
+    <p>Trebuie să aveți capacitate juridică deplină pentru a încheia un contract valabil conform legislației române. Dacă utilizați Serviciul în numele unei entități juridice, declarați că sunteți autorizat să angajați acea entitate.</p>
+    <h3>2.3 Restricții geografice</h3>
+    <p>Serviciul este disponibil în România și, în general, în statele membre ale Uniunii Europene. Ne rezervăm dreptul de a restricționa accesul din alte jurisdicții, la discreția noastră.</p>
+
+    <h2>3. Crearea Contului și Autentificarea</h2>
+    <h3>3.1 Metode de autentificare</h3>
+    <p>Puteți crea un cont Duet prin una din următoarele metode:</p>
+    <ul>
+      <li><strong>Facebook Login</strong> (OAuth 2.0, prin Meta Platforms Inc.);</li>
+      <li><strong>Google Sign-In</strong> (OAuth 2.0, prin Google LLC);</li>
+      <li><strong>Autentificare prin SMS</strong> (OTP — One-Time Password — prin număr de telefon).</li>
+    </ul>
+    <p>Prin utilizarea oricăreia dintre metodele de mai sus, acordați Duet permisiunea de a accesa informațiile de bază ale profilului furnizorului de autentificare ales (adresă de e-mail și, dacă este cazul, nume), în conformitate cu termenii acelui furnizor.</p>
+    <h3>3.2 Responsabilitatea pentru cont</h3>
+    <p>Sunteți <strong>unic responsabil</strong> pentru:</p>
+    <ul>
+      <li>Menținerea confidențialității acreditărilor de autentificare;</li>
+      <li>Toate activitățile care au loc în contul dumneavoastră;</li>
+      <li>Notificarea imediată a oricărui acces neautorizat la contul dumneavoastră.</li>
+    </ul>
+    <p>Nu permiteți terților să acceseze contul dumneavoastră. Un singur utilizator poate deține un singur cont activ.</p>
+    <h3>3.3 Acuratețea informațiilor</h3>
+    <p>Vă angajați să furnizați informații <strong>exacte, complete și actuale</strong> la crearea contului și la completarea profilului. Profilurile false sau înșelătoare încalcă prezentele Termeni și pot duce la suspendarea imediată a contului.</p>
+
+    <h2>4. Regulile de Conduită ale Utilizatorului</h2>
+    <p>Prin utilizarea Duet, vă angajați să respectați următoarele reguli de conduită:</p>
+    <h3>4.1 Comportament respectuos</h3>
+    <ul>
+      <li>Tratați toți utilizatorii cu <strong>respect și demnitate</strong>, indiferent de vârstă, gen, origine sau alte caracteristici;</li>
+      <li>Nu adresați mesaje jignitoare, obscene, amenințătoare sau hărțuitoare altor utilizatori;</li>
+      <li>Nu desfășurați campanii de hărțuire sau urmărire obsesivă (stalking) față de alți utilizatori.</li>
+    </ul>
+    <h3>4.2 Autenticitatea identității</h3>
+    <ul>
+      <li>Utilizați <strong>exclusiv fotografii reale</strong> ale dumneavoastră pe profil;</li>
+      <li>Nu pretindeți că sunteți altcineva sau că aveți o altă identitate decât cea reală;</li>
+      <li>Nu creați profiluri multiple;</li>
+      <li>Nu utilizați fotografii ale altei persoane fără consimțământul explicit al acesteia.</li>
+    </ul>
+    <h3>4.3 Interacțiuni financiare</h3>
+    <ul>
+      <li><strong>Nu solicitați</strong> și nu acceptați bani, transferuri bancare, criptomonede, cadouri de valoare sau alte beneficii materiale de la alți utilizatori ai platformei;</li>
+      <li><strong>Nu oferiți</strong> bani sau beneficii materiale altor utilizatori în scopul obținerii de interacțiuni romantice sau sexuale;</li>
+      <li>Raportați imediat orice utilizator care vă solicită bani sau vă propune tranzacții financiare.</li>
+    </ul>
+    <h3>4.4 Utilizare comercială interzisă</h3>
+    <ul>
+      <li><strong>Nu promovați</strong> produse, servicii, site-uri web sau alte platforme comerciale prin intermediul profilului sau al mesajelor;</li>
+      <li><strong>Nu recrutați</strong> utilizatori pentru alte servicii de dating, rețele MLM, comunități online sau orice altă activitate comercială;</li>
+      <li><strong>Nu utilizați</strong> Serviciul pentru spam, publicitate nesolicitată sau orice formă de marketing direct.</li>
+    </ul>
+
+    <h2>5. Activități Interzise</h2>
+    <p>Sunt strict interzise, prin prezentele Termeni, și pot atrage consecințe legale:</p>
+    <h3>5.1 Escrocherii romantice (Romance Scams)</h3>
+    <p>Constituie fraudă și este strict interzisă orice tentativă de a manipula emoțional un utilizator în scopul obținerii de beneficii financiare. Escrocheriile romantice reprezintă o infracțiune conform <strong>Codului Penal Român (art. 244 — înșelăciunea)</strong> și vor fi raportate autorităților competente.</p>
+    <h3>5.2 Catfishing</h3>
+    <p>Este interzisă crearea unui profil fals sau înșelător, utilizarea fotografiilor altor persoane fără consimțământ ori pretinderea unei identități false pentru a manipula alți utilizatori.</p>
+    <h3>5.3 Solicitarea de servicii sexuale</h3>
+    <p>Este interzisă orice comunicare care propune, solicită sau aranjează servicii sexuale contra cost. O astfel de conduită poate constitui infracțiune conform legislației române.</p>
+    <h3>5.4 Conținut ilegal sau dăunător</h3>
+    <p>Este interzisă postarea sau transmiterea de conținut care:</p>
+    <ul>
+      <li>Conține nuditate, material pornografic sau conținut sexual explicit neautorizat;</li>
+      <li>Încurajează violența, ura sau discriminarea;</li>
+      <li>Încalcă drepturile de proprietate intelectuală ale terților;</li>
+      <li>Conține viruși, malware sau cod dăunător;</li>
+      <li>Promovează activități ilegale.</li>
+    </ul>
+    <h3>5.5 Inginerie inversă și abuz tehnic</h3>
+    <p>Este interzisă orice tentativă de a decompila, extrage, reproduce sau modifica codul sursă al Aplicației, de a accesa serverele noastre prin mijloace neautorizate, de a efectua scraping de date sau de a supraîncărca infrastructura noastră.</p>
+
+    <h2>6. Conținut Generat de Utilizatori — Proprietate și Licență</h2>
+    <h3>6.1 Proprietatea dumneavoastră</h3>
+    <p>Dumneavoastră dețineți toate drepturile de autor și drepturile de proprietate intelectuală asupra conținutului pe care îl încărcați în Aplicație (fotografii, text bio, mesaje).</p>
+    <h3>6.2 Licența acordată Duet</h3>
+    <p>Prin încărcarea conținutului în Aplicație, acordați <strong>Astro Developments</strong> o licență <strong>neexclusivă, gratuită, limitată teritorial la spațiul necesar furnizării Serviciului</strong> pentru a:</p>
+    <ul>
+      <li>Stoca, reproduce, procesa și afișa fotografiile și textul de profil <strong>exclusiv în scopul furnizării Serviciului</strong> altor utilizatori;</li>
+      <li>Redimensiona sau comprima fotografiile din motive tehnice (optimizare, afișare);</li>
+      <li>Păstra conținutul pe serverele Supabase pe durata existenței contului.</li>
+    </ul>
+    <p>Această licență <strong>nu</strong> include dreptul de a utiliza fotografiile sau conținutul dumneavoastră în scopuri de marketing, publicitate sau orice alt scop comercial fără acordul dumneavoastră expres. Licența expiră automat la ștergerea contului, după finalizarea procesului de ștergere a datelor descris în Politica de Confidențialitate.</p>
+    <h3>6.3 Declarații privind conținutul</h3>
+    <p>Prin încărcarea oricărui conținut, declarați că:</p>
+    <ul>
+      <li>Dețineți drepturile necesare sau aveți permisiunea de a utiliza conținutul respectiv;</li>
+      <li>Conținutul nu încalcă drepturile niciunei terțe persoane;</li>
+      <li>Fotografiile vă reprezintă exclusiv pe dumneavoastră.</li>
+    </ul>
+
+    <h2>7. Raportare și Blocare</h2>
+    <h3>7.1 Raportarea profilelor</h3>
+    <p>Aplicația Duet pune la dispoziție funcția „<strong>Raportează profil</strong>", accesibilă din ecranul de descoperire, precum și funcția „<strong>Raportează și blochează</strong>" din meniul oricărei conversații. Puteți raporta un profil pentru:</p>
+    <ul>
+      <li>Conținut ofensator;</li>
+      <li>Profil fals sau înșelător;</li>
+      <li>Spam sau solicitare comercială;</li>
+      <li>Alt motiv specificat de dumneavoastră.</li>
+    </ul>
+    <p>Toate raportările sunt revizuite de echipa noastră. Ne rezervăm dreptul de a lua măsuri (avertisment, suspendare temporară, ștergere) pe baza investigației.</p>
+    <h3>7.2 Blocarea utilizatorilor</h3>
+    <p>Puteți bloca orice utilizator prin funcția „<strong>Blochează utilizator</strong>" disponibilă în aplicație. Blocarea are ca efect:</p>
+    <ul>
+      <li>Ascunderea reciprocă a profilelor;</li>
+      <li>Ștergerea automată a oricărui match existent între dumneavoastră și utilizatorul blocat;</li>
+      <li>Imposibilitatea de a comunica în continuare.</li>
+    </ul>
+    <h3>7.3 Limitele moderării</h3>
+    <p>Duet este o platformă cu moderare reactivă (bazată pe raportări). Nu garantăm monitorizarea în timp real a tuturor conversațiilor. Răspunderea pentru comportamentul altor utilizatori revine exclusiv acestora.</p>
+
+    <h2>8. Abonamente — Silver și Gold</h2>
+    <h3>8.1 Niveluri de abonament</h3>
+    <p>Aplicația Duet oferă funcționalități premium prin două niveluri de abonament:</p>
+    <ul>
+      <li><strong>Silver:</strong> acces la lista de utilizatori care ți-au dat like și alte funcționalități de descoperire extinsă;</li>
+      <li><strong>Gold:</strong> include toate funcționalitățile Silver, plus capacitatea de a trimite „Super-interes" (o atenție specială față de un profil) și acces la statistici avansate.</li>
+    </ul>
+    <h3>8.2 Prețuri și facturare</h3>
+    <p>Prețurile abonamentelor sunt afișate în aplicație, în moneda locală, înainte de confirmare. Prețurile includ toate taxele aplicabile. Abonamentele se facturează <strong>lunar</strong> sau <strong>anual</strong>, după cum este selectat la momentul achiziției.</p>
+    <p>Plata se efectuează exclusiv prin:</p>
+    <ul>
+      <li><strong>Apple App Store</strong> (pentru utilizatorii iOS) — In-App Purchase;</li>
+      <li><strong>Google Play Billing</strong> (pentru utilizatorii Android).</li>
+    </ul>
+    <p>Astro Developments nu procesează și nu stochează date de plată. Orice problemă de facturare trebuie adresată direct Apple Inc. sau Google LLC.</p>
+    <h3>8.3 Reînnoire automată</h3>
+    <p>Abonamentele se reînnoiesc <strong>automat</strong> la finalul fiecărei perioade de facturare, cu excepția cazului în care sunt anulate cu cel puțin <strong>24 de ore înainte</strong> de data reînnoirii. Suma corespunzătoare perioadei următoare este debitată în contul dumneavoastră la confirmare, în termen de 24 de ore înainte de data reînnoirii.</p>
+    <h3>8.4 Anularea abonamentului</h3>
+    <p>Puteți anula reînnoirea automată oricând, prin:</p>
+    <ul>
+      <li><strong>iOS:</strong> Setări → [Profilul dumneavoastră] → Abonamente → Duet → Anulare;</li>
+      <li><strong>Android:</strong> Google Play Store → Profilul meu → Plăți și abonamente → Abonamente → Duet → Anulare.</li>
+    </ul>
+    <p>Anularea oprește viitoarele reînnoiri, dar <strong>nu generează rambursarea</strong> perioadei deja achitate. Continuați să beneficiați de funcționalitățile premium până la sfârșitul perioadei curente de facturare.</p>
+    <h3>8.5 Politica de rambursare</h3>
+    <p>Plățile efectuate prin Apple App Store sau Google Play Billing sunt supuse politicilor de rambursare ale acestor platforme. Astro Developments nu oferă rambursări proprii pentru abonamentele achitate, în conformitate cu politicile platformelor de distribuție.</p>
+    <p>Dacă considerați că vi s-a facturat o sumă incorectă, contactați Apple Support sau Google Play Support, după caz.</p>
+    <h3>8.6 Modificări de prețuri</h3>
+    <p>Ne rezervăm dreptul de a modifica prețurile abonamentelor. Orice modificare de preț va fi comunicată cu cel puțin <strong>30 de zile</strong> înainte de intrarea în vigoare, prin notificare în aplicație sau prin e-mail. Utilizarea continuă a Serviciului după intrarea în vigoare a noilor prețuri constituie acceptarea acestora.</p>
+
+    <h2>9. Suspendarea și Încetarea Contului</h2>
+    <h3>9.1 Ștergerea contului de către utilizator</h3>
+    <p>Puteți șterge contul oricând, din secțiunea <strong>Profilul meu → „Șterge contul"</strong>. Procesul funcționează astfel:</p>
+    <ul>
+      <li>La confirmarea cererii, profilul dumneavoastră devine <strong>imediat invizibil</strong> pentru ceilalți utilizatori;</li>
+      <li>Beneficiați de o <strong>perioadă de grație de 7 zile</strong>, în care puteți anula cererea direct din aplicație („Anulează ștergerea") — contul revine la normal, fără pierderi de date;</li>
+      <li>După expirarea perioadei de grație, contul, datele de profil, fotografiile și mesajele sunt eliminate <strong>definitiv</strong>, conform Politicii de Confidențialitate, în termen de cel mult 30 de zile de la data cererii.</li>
+    </ul>
+    <h3>9.2 Suspendarea de către Duet</h3>
+    <p>Ne rezervăm dreptul de a suspenda sau șterge contul dumneavoastră, cu sau fără preaviz, în cazul în care:</p>
+    <ul>
+      <li>Încălcați oricare dintre prevederile prezentelor Termeni;</li>
+      <li>Desfășurați activități frauduloase sau ilegale prin intermediul Serviciului;</li>
+      <li>Furnizați informații false sau înșelătoare;</li>
+      <li>Hărțuiți, amenințați sau vătămați alți utilizatori;</li>
+      <li>Acțiunile dumneavoastră pun în pericol siguranța sau integritatea platformei;</li>
+      <li>Suntem obligați legal să procedăm astfel.</li>
+    </ul>
+    <p>Suspendarea poate fi permanentă și fără drept de contestație în cazul încălcărilor grave.</p>
+    <h3>9.3 Efectele încetării</h3>
+    <p>La ștergerea contului (indiferent de inițiator):</p>
+    <ul>
+      <li>Accesul la Serviciu încetează imediat;</li>
+      <li>Datele de profil sunt șterse conform Politicii de Confidențialitate;</li>
+      <li>Abonamentele active trebuie anulate separat prin Apple/Google (nu se realizează automat la ștergerea contului Duet);</li>
+      <li>Nu se acordă rambursări pentru perioadele de abonament neutilizate.</li>
+    </ul>
+
+    <h2>10. Proprietate Intelectuală</h2>
+    <p>Toate elementele Aplicației Duet care nu constituie conținut generat de utilizatori — inclusiv, dar fără a se limita la: codul sursă, designul interfeței, logo-ul, paleta de culori, textele generice, denumirile funcționalităților — sunt proprietatea exclusivă a <strong>Astro Developments</strong> sau sunt utilizate sub licență.</p>
+    <p>Este interzisă reproducerea, distribuirea, modificarea sau utilizarea comercială a oricărui element al Aplicației fără acordul scris prealabil al Astro Developments.</p>
+
+    <h2>11. Declinarea Garanțiilor</h2>
+    <p>Serviciul Duet este furnizat „ca atare" și „disponibil", fără nicio garanție explicită sau implicită, inclusiv, dar fără a se limita la:</p>
+    <ul>
+      <li>Garanții de funcționare neîntreruptă sau fără erori;</li>
+      <li>Garanții privind numărul de utilizatori activi, potrivirile primite sau succesul romantic;</li>
+      <li>Garanții privind comportamentul altor utilizatori — nu verificăm identitatea utilizatorilor și nu garantăm că informațiile furnizate de aceștia sunt exacte.</li>
+    </ul>
+    <p>Utilizați Serviciul pe propria răspundere. Astro Developments nu este responsabilă pentru comportamentul offline al utilizatorilor care se cunosc prin intermediul Aplicației.</p>
+
+    <h2>12. Limitarea Răspunderii</h2>
+    <p>În măsura permisă de legislația română și europeană aplicabilă, <strong>Astro Developments nu va fi răspunzătoare</strong> față de dumneavoastră pentru:</p>
+    <ul>
+      <li>Daune indirecte, incidentale, speciale, punitive sau consecvente;</li>
+      <li>Pierderea de date, profituri, oportunități sau reputație;</li>
+      <li>Daune rezultate din utilizarea sau incapacitatea de utilizare a Serviciului;</li>
+      <li>Daune cauzate de comportamentul altor utilizatori.</li>
+    </ul>
+    <p>Răspunderea totală cumulată a Astro Developments față de dumneavoastră, indiferent de natura revendicării, nu va depăși <strong>suma plătită de dumneavoastră pentru Serviciu în ultimele 3 luni</strong> sau, dacă nu ați efectuat nicio plată, suma de <strong>50 RON</strong>.</p>
+    <p>Nicio prevedere din prezentul articol nu exclude sau limitează răspunderea Astro Developments în cazuri de dol, culpă gravă sau prejudicii cauzate integrității fizice ori sănătății, situații în care răspunderea nu poate fi limitată conform legii române.</p>
+
+    <h2>13. Soluționarea Disputelor și Legea Aplicabilă</h2>
+    <h3>13.1 Soluționare amiabilă</h3>
+    <p>În caz de dispută legată de utilizarea Serviciului sau de prezentele Termeni, vă rugăm să ne contactați mai întâi la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a>. Vom depune eforturi rezonabile pentru a rezolva orice problemă amiabil în termen de 30 de zile.</p>
+    <h3>13.2 Legea aplicabilă</h3>
+    <p>Prezentele Termeni sunt guvernate de <strong>dreptul român</strong>, inclusiv Codul Civil și legislația aplicabilă consumatorilor (O.G. nr. 21/1992 privind protecția consumatorilor și legislația secundară relevantă).</p>
+    <h3>13.3 Jurisdicția</h3>
+    <p>Orice dispută care nu poate fi soluționată amiabil va fi supusă jurisdicției exclusive a <strong>instanțelor judecătorești competente din România</strong>, conform regulilor de competență prevăzute de Codul de Procedură Civilă Român.</p>
+    <h3>13.4 Soluționare alternativă a litigiilor (SAL)</h3>
+    <p>Consumatorii care sunt rezidenți în Uniunea Europeană pot, de asemenea, utiliza platforma europeană de soluționare online a litigiilor (SOL), disponibilă la adresa: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
+
+    <h2>14. Forța Majoră</h2>
+    <p>Astro Developments nu va fi răspunzătoare pentru întârzierea sau neexecutarea oricărei obligații ca urmare a unor evenimente de forță majoră — inclusiv, dar fără a se limita la: dezastre naturale, pandemii, acțiuni ale autorităților, întreruperi de rețea sau servicii de la terți (Supabase, Firebase, Apple, Google) — care sunt în afara controlului rezonabil al operatorului.</p>
+
+    <h2>15. Modificări ale Termenilor</h2>
+    <p>Ne rezervăm dreptul de a modifica prezentele Termeni și Condiții în orice moment. Orice modificare semnificativă va fi comunicată utilizatorilor cu cel puțin <strong>15 zile înainte</strong> de intrarea în vigoare, prin:</p>
+    <ul>
+      <li>Notificare push în Aplicație;</li>
+      <li>Mesaj afișat la deschiderea Aplicației;</li>
+      <li>Actualizarea datei „Data intrării în vigoare" din antetul acestui document.</li>
+    </ul>
+    <p>Dacă nu sunteți de acord cu noile Termeni, puteți șterge contul înainte de data intrării în vigoare a modificărilor. Continuarea utilizării Serviciului după această dată constituie acceptarea modificărilor.</p>
+
+    <h2>16. Dispoziții Finale</h2>
+    <h3>16.1 Separabilitate</h3>
+    <p>Dacă orice prevedere a prezentelor Termeni este declarată ilegală, nulă sau inaplicabilă de o instanță competentă, celelalte prevederi rămân în vigoare și producătoare de efecte.</p>
+    <h3>16.2 Nerenunțare</h3>
+    <p>Faptul că Astro Developments nu insistă asupra respectării oricărei prevederi a prezentelor Termeni nu constituie o renunțare la dreptul de a invoca acea prevedere în viitor.</p>
+    <h3>16.3 Integralitatea acordului</h3>
+    <p>Prezentele Termeni, împreună cu Politica de Confidențialitate, constituie acordul integral dintre dumneavoastră și Astro Developments cu privire la utilizarea Serviciului Duet și înlocuiesc orice acorduri anterioare privind același subiect.</p>
+
+    <h2>17. Date de Contact</h2>
+    <p><strong>Operator:</strong> Astro Developments<br><strong>E-mail:</strong> <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a></p>
+    <p>Răspundem la toate solicitările în termen de maximum <strong>10 zile lucrătoare</strong>.</p>
+
+    <hr class="legal-divider">
+    <p style="font-size:13.5px;">Ultima actualizare: 3 iulie 2026 · © 2026 Astro Developments. Toate drepturile rezervate.</p>
+
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="white"><path d="M12 21s-7.5-4.6-10.2-9.1C.2 8.9 1.4 5 5 4c2.3-.6 4.3.5 5.4 2.3.3.5.9 1.2 1.6 1.2s1.3-.7 1.6-1.2C14.7 4.5 16.7 3.4 19 4c3.6 1 4.8 4.9 3.2 7.9C19.5 16.4 12 21 12 21z"/></svg></span>
+          Duet
+        </div>
+        <p>O aplicație de cunoaștere pentru români peste 40 de ani, dezvoltată de Astro Developments în Iași.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Aplicația</h5>
+        <a href="index.html#tour">Cum funcționează</a>
+        <a href="index.html#siguranta">Siguranță</a>
+        <a href="index.html#preturi">Abonamente</a>
+        <a href="index.html#faq">Întrebări frecvente</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="privacy.html">Politica de Confidențialitate</a>
+        <a href="terms.html">Termeni și Condiții</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a>
+        <a href="privacy.html#10">Solicitare GDPR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Astro Developments. Toate drepturile rezervate.</span>
+      <span>Făcut cu grijă în Iași, România</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
