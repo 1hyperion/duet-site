@@ -906,7 +906,7 @@
   <div class="wrap" style="padding:0;">
     <a href="#" onclick="showMain()" class="legal-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Înapoi la pagina principală</a>
     <h1>Politica de Confidențialitate — Duet</h1>
-    <div class="legal-meta"><strong>Versiunea:</strong> 1.0 &nbsp;·&nbsp; <strong>Data intrării în vigoare:</strong> 1 iulie 2026 &nbsp;·&nbsp; <strong>Operator de date:</strong> Astro Developments, reprezentat de Costin Vlad &nbsp;·&nbsp; <strong>E-mail:</strong> slime.match3@gmail.com</div>
+    <div class="legal-meta"><strong>Versiunea:</strong> 1.1 &nbsp;·&nbsp; <strong>Data intrării în vigoare:</strong> 3 iulie 2026 &nbsp;·&nbsp; <strong>Operator de date:</strong> Astro Developments, reprezentat de Costin Vlad &nbsp;·&nbsp; <strong>E-mail:</strong> slime.match3@gmail.com</div>
 
     <h2>1. Introducere</h2>
     <p>Astro Developments („noi", „ne", „nostru"), cu reprezentantul său Costin Vlad, operează aplicația mobilă <strong>Duet</strong> — o platformă de cunoaștere și relații romantice destinată persoanelor cu vârsta de 40 de ani și peste, disponibilă pe iOS și Android.</p>
@@ -940,8 +940,8 @@
       <tr><th>Categorie de prelucrare</th><th>Temei juridic</th></tr>
       <tr><td>Crearea și gestionarea contului</td><td>Art. 6 alin. (1) lit. (b) — executarea contractului</td></tr>
       <tr><td>Furnizarea funcționalităților de descoperire și mesagerie</td><td>Art. 6 alin. (1) lit. (b) — executarea contractului</td></tr>
-      <tr><td>Trimiterea notificărilor push</td><td>Art. 6 alin. (1) lit. (b) și lit. (a) — contract și consimțământ</td></tr>
-      <tr><td>Localizarea geografică aproximativă</td><td>Art. 6 alin. (1) lit. (a) — consimțământ explicit</td></tr>
+      <tr><td>Trimiterea notificărilor push</td><td>Art. 6 alin. (1) lit. (b) — executarea contractului; Art. 6 alin. (1) lit. (a) — consimțământ (permisiunea acordată la nivel de sistem de operare)</td></tr>
+      <tr><td>Localizarea geografică aproximativă</td><td>Art. 6 alin. (1) lit. (a) — consimțământ explicit (permisiunea de localizare acordată în aplicație)</td></tr>
       <tr><td>Procesarea abonamentelor</td><td>Art. 6 alin. (1) lit. (b) — executarea contractului</td></tr>
       <tr><td>Prevenirea fraudelor și asigurarea securității</td><td>Art. 6 alin. (1) lit. (f) — interes legitim</td></tr>
       <tr><td>Respectarea obligațiilor legale</td><td>Art. 6 alin. (1) lit. (c) — obligație legală</td></tr>
@@ -962,84 +962,120 @@
     <p>Colaborăm cu următorii procesatori de date, cu care am încheiat sau vom încheia acorduri de prelucrare a datelor conform art. 28 GDPR:</p>
 
     <h3>5.1 Supabase Inc.</h3>
-    <p><strong>Rol:</strong> furnizor de infrastructură backend (bază de date PostgreSQL, autentificare, stocare fișiere). <strong>Date procesate:</strong> toate datele de profil, fotografiile, mesajele, coordonatele geografice fuzzate, token-urile de sesiune. Politică: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
+    <p><strong>Rol:</strong> furnizor de infrastructură backend (bază de date PostgreSQL, autentificare, stocare fișiere). <strong>Date procesate:</strong> toate datele de profil, fotografiile, mesajele, coordonatele geografice fuzzate, token-urile de sesiune. <strong>Sediu:</strong> SUA (transferuri internaționale acoperite prin Clauze Contractuale Standard — SCC). Politică: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></p>
 
     <h3>5.2 Google LLC — Firebase Cloud Messaging</h3>
-    <p><strong>Rol:</strong> furnizor de notificări push. <strong>Date procesate:</strong> token FCM al dispozitivului, conținutul notificărilor. Politică: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></p>
+    <p><strong>Rol:</strong> furnizor de notificări push. <strong>Date procesate:</strong> token FCM al dispozitivului, conținutul notificărilor (tip eveniment, ID match). <strong>Sediu:</strong> SUA (transferuri acoperite prin SCC și/sau Privacy Shield succesor). Politică: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></p>
 
     <h3>5.3 Meta Platforms Inc. — Facebook Login</h3>
-    <p><strong>Rol:</strong> furnizor de autentificare OAuth (opțional). <strong>Date procesate:</strong> adresa de e-mail și profilul public Facebook. Politică: <a href="https://www.facebook.com/policy.php" target="_blank" rel="noopener">facebook.com/policy</a></p>
+    <p><strong>Rol:</strong> furnizor de autentificare OAuth (opțional). <strong>Date procesate:</strong> adresa de e-mail și profilul public Facebook, conform permisiunilor acordate la autentificare. <strong>Sediu:</strong> SUA (transferuri acoperite prin SCC). Politică: <a href="https://www.facebook.com/policy.php" target="_blank" rel="noopener">facebook.com/policy</a></p>
 
     <h3>5.4 Google LLC — Google Sign-In</h3>
-    <p><strong>Rol:</strong> furnizor de autentificare OAuth (opțional). <strong>Date procesate:</strong> adresa de e-mail și profilul Google de bază. Politică: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+    <p><strong>Rol:</strong> furnizor de autentificare OAuth (opțional). <strong>Date procesate:</strong> adresa de e-mail și profilul Google de bază, conform permisiunilor acordate la autentificare. <strong>Sediu:</strong> SUA (transferuri acoperite prin SCC). Politică: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
 
     <h3>5.5 Apple Inc. — App Store In-App Purchase</h3>
-    <p><strong>Rol:</strong> procesator de plăți pentru abonamente pe iOS. Politică: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></p>
+    <p><strong>Rol:</strong> procesator de plăți pentru abonamente pe iOS. <strong>Date procesate:</strong> identificatorul tranzacției, tipul abonamentului, data reînnoirii — gestionate exclusiv de Apple. Politică: <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></p>
 
     <h3>5.6 Google LLC — Google Play Billing</h3>
-    <p><strong>Rol:</strong> procesator de plăți pentru abonamente pe Android. Politică: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+    <p><strong>Rol:</strong> procesator de plăți pentru abonamente pe Android. <strong>Date procesate:</strong> identificatorul tranzacției, tipul abonamentului — gestionate exclusiv de Google. Politică: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
 
     <h2>6. Transferuri internaționale de date</h2>
     <p>Unii dintre procesatorii menționați mai sus (Supabase, Google, Meta) sunt stabiliți în Statele Unite ale Americii. Transferurile de date către SUA sunt efectuate pe baza <strong>Clauzelor Contractuale Standard (SCC)</strong> adoptate de Comisia Europeană, care asigură un nivel adecvat de protecție în conformitate cu art. 46 din GDPR.</p>
+    <p>Dacă doriți informații suplimentare despre mecanismele de transfer utilizate, puteți contacta operatorul la adresa de e-mail indicată în secțiunea 15.</p>
 
     <h2>7. Perioada de retenție a datelor</h2>
     <table>
       <tr><th>Categorie de date</th><th>Perioadă de retenție</th></tr>
-      <tr><td>Datele de profil (nume, vârstă, fotografii etc.)</td><td>Pe durata contului + 30 de zile după ștergere</td></tr>
-      <tr><td>Mesajele în aplicație</td><td>Pe durata contului + 30 de zile după ștergere</td></tr>
+      <tr><td>Datele de profil (nume, vârstă, fotografii etc.)</td><td>Pe durata existenței contului + 30 de zile după ștergere</td></tr>
+      <tr><td>Mesajele în aplicație</td><td>Pe durata existenței contului + 30 de zile după ștergere</td></tr>
       <tr><td>Localizarea geografică fuzzată</td><td>Actualizată la fiecare autentificare; ștearsă odată cu contul</td></tr>
       <tr><td>Jurnalele de autentificare (Supabase)</td><td>Maxim 90 de zile</td></tr>
-      <tr><td>Token FCM</td><td>Șters la dezinstalare sau la ștergerea contului</td></tr>
-      <tr><td>Date de abonament (ID tranzacție)</td><td>Maxim 7 ani, obligații fiscale</td></tr>
-      <tr><td>Date anonimizate (statistici)</td><td>Nelimitat</td></tr>
+      <tr><td>Token FCM</td><td>Șters la dezinstalarea aplicației sau la ștergerea contului</td></tr>
+      <tr><td>Date de abonament (ID tranzacție)</td><td>Maxim 7 ani, în conformitate cu obligațiile fiscale și contabile</td></tr>
+      <tr><td>Date anonimizate (statistici)</td><td>Nelimitat (nu pot identifica o persoană fizică)</td></tr>
     </table>
+    <p>La expirarea perioadei de retenție, datele sunt șterse automat sau anonimizate ireversibil.</p>
 
-    <h2>8. Localizarea geografică — protecția confidențialității</h2>
-    <p>Aplicația Duet solicită permisiunea de acces la localizare numai atunci când este necesar și numai în prim-plan:</p>
+    <h2>8. Localizarea geografică — detalii tehnice și protecția confidențialității</h2>
+    <p>Aplicația Duet solicită permisiunea de acces la localizare <strong>numai atunci când este necesar</strong> și <strong>numai în prim-plan</strong> (nu în fundal). Iată cum funcționează protecția localizării:</p>
     <ol>
-      <li><strong>Precizie redusă:</strong> solicitam localizare cu precizie redusă;</li>
-      <li><strong>Fuzzing ±3 km:</strong> coordonatele sunt modificate prin offset aleatoriu înainte de salvare;</li>
-      <li><strong>Afișare în bucketuri:</strong> altor utilizatori le este afișată doar distanța aproximativă, rotunjită la cel mai apropiat multiplu de 5 km;</li>
-      <li><strong>Fără tracking continuu:</strong> localizarea este actualizată numai la autentificare.</li>
+      <li><strong>Precizie redusă:</strong> solicitam localizare cu precizie redusă (<code>LocationAccuracy.low</code>);</li>
+      <li><strong>Fuzzing ±3 km:</strong> înainte de salvarea în baza de date, coordonatele sunt modificate prin adăugarea unui offset aleatoriu de ±0,027 grade (echivalent cu aproximativ 3 km) pe latitudine și longitudine. Aceasta înseamnă că nici Astro Developments, nici alți utilizatori nu pot determina adresa exactă;</li>
+      <li><strong>Afișare în bucketuri:</strong> altor utilizatori le este afișată doar distanța aproximativă, rotunjită la cel mai apropiat multiplu de 5 km (de exemplu: „~20 km");</li>
+      <li><strong>Fără tracking continuu:</strong> localizarea este actualizată <strong>numai la autentificare</strong>, nu în timp real.</li>
     </ol>
+    <p>Puteți retrage oricând permisiunea de localizare din setările sistemului de operare, fără a afecta accesul la alte funcționalități ale aplicației.</p>
 
     <h2>9. Măsuri de securitate</h2>
+    <p>Implementăm măsuri tehnice și organizatorice adecvate pentru a proteja datele dumneavoastră, inclusiv:</p>
     <ul>
-      <li><strong>Criptare în tranzit:</strong> HTTPS/TLS 1.2 sau superior;</li>
-      <li><strong>Criptare la repaus:</strong> datele stocate sunt criptate la nivel de disc;</li>
-      <li><strong>Politici de securitate la nivel de rând (RLS):</strong> fiecare utilizator accesează exclusiv propriile date;</li>
-      <li><strong>Autentificare cu token JWT</strong> cu durată limitată;</li>
-      <li><strong>Fără parole stocate:</strong> autentificare exclusiv OAuth sau OTP prin SMS.</li>
+      <li><strong>Criptare în tranzit:</strong> toate comunicațiile între aplicație și serverele Supabase se realizează prin HTTPS/TLS 1.2 sau superior;</li>
+      <li><strong>Criptare la repaus:</strong> datele stocate pe serverele Supabase sunt criptate la nivel de disc;</li>
+      <li><strong>Politici de securitate la nivel de rând (RLS):</strong> baza de date aplică reguli stricte de acces, astfel încât fiecare utilizator poate accesa exclusiv propriile date sau datele profilelor publice;</li>
+      <li><strong>Autentificare cu token JWT:</strong> sesiunile utilizatorilor sunt gestionate prin token-uri JWT cu durată limitată;</li>
+      <li><strong>Stocarea fotografiilor securizată:</strong> fotografiile sunt stocate în Supabase Storage cu politici de acces restricționat;</li>
+      <li><strong>Fără parole stocate:</strong> autentificarea se realizează exclusiv prin OAuth (Facebook, Google) sau OTP prin SMS — nu stocăm parole;</li>
+      <li><strong>Acces restricționat intern:</strong> accesul la date este limitat la persoanele strict necesare operării serviciului.</li>
     </ul>
-    <p>În cazul unui incident de securitate, vom notifica ANSPDCP în termen de <strong>72 de ore</strong> de la descoperire, conform art. 33-34 GDPR.</p>
+    <p>În cazul unui incident de securitate care afectează datele dumneavoastră, vom notifica autoritățile competente (ANSPDCP) în termen de <strong>72 de ore</strong> de la descoperire și vă vom informa pe dumneavoastră în mod corespunzător, conform art. 33-34 din GDPR.</p>
 
     <h2>10. Drepturile dumneavoastră conform GDPR</h2>
-    <p>Beneficiați de: dreptul de acces (Art. 15), dreptul la rectificare (Art. 16), dreptul la ștergere (Art. 17), dreptul la restricționarea prelucrării (Art. 18), dreptul la portabilitatea datelor (Art. 20), dreptul la opoziție (Art. 21) și dreptul de a retrage consimțământul oricând.</p>
-    <p>Trimiteți o solicitare la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a> cu subiectul „Solicitare GDPR". Răspundem în maximum 30 de zile calendaristice.</p>
+    <h3>10.1 Dreptul de acces (Art. 15 GDPR)</h3>
+    <p>Aveți dreptul de a obține confirmarea că prelucrăm datele dumneavoastră și o copie a acestor date.</p>
+    <h3>10.2 Dreptul la rectificare (Art. 16 GDPR)</h3>
+    <p>Puteți solicita corectarea datelor inexacte sau completarea datelor incomplete. Majoritatea datelor de profil pot fi modificate direct din aplicație.</p>
+    <h3>10.3 Dreptul la ștergere („dreptul de a fi uitat") (Art. 17 GDPR)</h3>
+    <p>Puteți solicita ștergerea datelor dumneavoastră, cu excepția cazurilor în care prelucrarea este necesară pentru respectarea unor obligații legale (de exemplu, datele de facturare).</p>
+    <p><strong>Ștergerea contului direct din aplicație:</strong></p>
+    <ol>
+      <li>Deschideți <strong>Profilul meu</strong> și apăsați <strong>„Șterge contul"</strong> (în partea de jos a ecranului);</li>
+      <li>Confirmați cererea — profilul dumneavoastră devine <strong>imediat invizibil</strong> pentru toți ceilalți utilizatori;</li>
+      <li>Beneficiați de o <strong>perioadă de grație de 7 zile</strong> în care vă puteți răzgândi: apăsați „Anulează ștergerea" pe ecranul afișat la deschiderea aplicației și contul revine la normal, fără nicio pierdere de date;</li>
+      <li>După expirarea celor 7 zile, contul și toate datele asociate (profil, fotografii, mesaje, potriviri, aprecieri) sunt <strong>șterse definitiv și ireversibil</strong> în cel mult 30 de zile de la data cererii.</li>
+    </ol>
+    <p>Alternativ, puteți solicita ștergerea contului prin e-mail la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a> cu subiectul „Solicitare GDPR — Ștergere cont", iar noi vom efectua ștergerea în același termen de 30 de zile.</p>
+    <h3>10.4 Dreptul la restricționarea prelucrării (Art. 18 GDPR)</h3>
+    <p>Puteți solicita limitarea prelucrării datelor dumneavoastră în anumite circumstanțe prevăzute de GDPR.</p>
+    <h3>10.5 Dreptul la portabilitatea datelor (Art. 20 GDPR)</h3>
+    <p>Aveți dreptul de a primi datele furnizate de dumneavoastră într-un format structurat, utilizat în mod obișnuit și care poate fi citit automat (JSON sau CSV), și de a le transmite unui alt operator.</p>
+    <h3>10.6 Dreptul la opoziție (Art. 21 GDPR)</h3>
+    <p>Puteți obiecta față de prelucrarea datelor dumneavoastră bazată pe interesul legitim al operatorului.</p>
+    <h3>10.7 Dreptul de a retrage consimțământul</h3>
+    <p>Acolo unde prelucrarea se bazează pe consimțământ (localizare, notificări), puteți retrage consimțământul oricând, fără a afecta legalitatea prelucrării anterioare retragerii.</p>
+    <p><strong>Cum vă exercitați drepturile:</strong> trimiteți o solicitare scrisă la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a> cu subiectul „Solicitare GDPR". Vom răspunde în termen de <strong>30 de zile calendaristice</strong> de la primirea cererii. În cazuri complexe, termenul poate fi prelungit cu încă 60 de zile, cu notificarea prealabilă a dumneavoastră.</p>
 
     <h2>11. Confidențialitatea minorilor</h2>
-    <p>Aplicația Duet este destinată exclusiv persoanelor cu vârsta de 18 ani și peste. Dacă aflăm că un utilizator are mai puțin de 18 ani, vom șterge imediat contul și toate datele asociate.</p>
+    <p>Aplicația Duet este destinată <strong>exclusiv persoanelor cu vârsta de 18 ani și peste</strong>. Nu colectăm cu bună știință date cu caracter personal de la minori. Dacă aflăm că un utilizator are mai puțin de 18 ani, vom șterge imediat contul și toate datele asociate.</p>
+    <p>Dacă sunteți părinte sau tutore legal și aveți motive să credeți că un minor a creat un cont pe Duet, vă rugăm să ne contactați la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a>.</p>
 
     <h2>12. Cookie-uri și tehnologii de urmărire</h2>
-    <p>Aplicația Duet nu utilizează cookie-uri tradiționale. Utilizăm exclusiv stocarea locală a dispozitivului pentru preferințe de filtrare și token-uri de sesiune.</p>
+    <p>Aplicația Duet este o aplicație mobilă nativă (iOS/Android) și <strong>nu utilizează cookie-uri</strong> în sensul tradițional al termenului. Utilizăm exclusiv stocarea locală a dispozitivului (SharedPreferences) pentru:</p>
+    <ul>
+      <li>Salvarea preferințelor de filtrare (interval de vârstă, distanță maximă);</li>
+      <li>Reținerea listei de profile vizualizate (pentru a nu le afișa din nou);</li>
+      <li>Stocarea token-ului de sesiune JWT (gestionat de Supabase Flutter SDK).</li>
+    </ul>
+    <p>Aceste date sunt stocate exclusiv pe dispozitivul dumneavoastră și nu sunt transmise unor terți în scopuri de marketing sau profilare.</p>
 
     <h2>13. Modificări ale Politicii de Confidențialitate</h2>
-    <p>Orice modificare semnificativă va fi comunicată prin notificare push, banner în aplicație și actualizarea datei de la antet.</p>
+    <p>Ne rezervăm dreptul de a actualiza prezenta Politică de Confidențialitate. Orice modificare semnificativă va fi comunicată prin notificare push în aplicație, afișarea unui banner informativ la deschiderea aplicației și actualizarea datei „Data intrării în vigoare" din antetul acestui document.</p>
+    <p>Continuarea utilizării aplicației după data intrării în vigoare a modificărilor constituie acceptarea noii versiuni. Vă recomandăm să consultați periodic această pagină.</p>
 
     <h2>14. Legea aplicabilă</h2>
-    <p>Prezenta politică este guvernată de legislația română și de dreptul Uniunii Europene, în special Regulamentul (UE) 2016/679 (GDPR) și Legea nr. 190/2018.</p>
+    <p>Prezenta Politică de Confidențialitate este guvernată de legislația română și de dreptul Uniunii Europene, în special de Regulamentul (UE) 2016/679 (GDPR) și Legea nr. 190/2018.</p>
 
     <h2>15. Date de contact</h2>
     <p><strong>Operator de date:</strong> Astro Developments<br><strong>Reprezentant:</strong> Costin Vlad<br><strong>E-mail:</strong> <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a></p>
+    <p>Răspundem la toate solicitările în termen de maximum 30 de zile calendaristice.</p>
 
     <h2>16. Dreptul de a depune o plângere la ANSPDCP</h2>
-    <p>Dacă considerați că prelucrarea datelor dumneavoastră încalcă GDPR, aveți dreptul de a depune o plângere la:</p>
-    <p><strong>Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</strong><br>
-    B-dul G-ral. Gheorghe Magheru nr. 28-30, Sector 1, 010336 București<br>
-    Telefon: +40 31 805 9211 &nbsp;·&nbsp; E-mail: anspdcp@dataprotection.ro &nbsp;·&nbsp; Website: <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a></p>
+    <p>Dacă considerați că prelucrarea datelor dumneavoastră cu caracter personal încalcă prevederile GDPR sau ale legislației române aplicabile, aveți dreptul de a depune o plângere la <strong>Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP)</strong>:</p>
+    <p><strong>Adresă:</strong> B-dul G-ral. Gheorghe Magheru nr. 28-30, Sector 1, 010336 București<br>
+    <strong>Telefon:</strong> +40 31 805 9211 &nbsp;·&nbsp; <strong>E-mail:</strong> anspdcp@dataprotection.ro &nbsp;·&nbsp; <strong>Website:</strong> <a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a></p>
+    <p>Vă recomandăm să ne contactați mai întâi pentru a încerca soluționarea amiabilă a oricărei probleme.</p>
 
     <hr class="legal-divider">
-    <p style="font-size:13.5px;">Ultima actualizare: 1 iulie 2026 · © 2026 Astro Developments. Toate drepturile rezervate.</p>
+    <p style="font-size:13.5px;">Ultima actualizare: 3 iulie 2026 · © 2026 Astro Developments. Toate drepturile rezervate.</p>
   </div>
 </div>
 
@@ -1048,81 +1084,247 @@
   <div class="wrap" style="padding:0;">
     <a href="#" onclick="showMain()" class="legal-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Înapoi la pagina principală</a>
     <h1>Termeni și Condiții de Utilizare — Duet</h1>
-    <div class="legal-meta"><strong>Versiunea:</strong> 1.0 &nbsp;·&nbsp; <strong>Data intrării în vigoare:</strong> 1 iulie 2026 &nbsp;·&nbsp; <strong>Operator:</strong> Astro Developments, reprezentat de Costin Vlad &nbsp;·&nbsp; <strong>E-mail:</strong> slime.match3@gmail.com</div>
+    <div class="legal-meta"><strong>Versiunea:</strong> 1.1 &nbsp;·&nbsp; <strong>Data intrării în vigoare:</strong> 3 iulie 2026 &nbsp;·&nbsp; <strong>Operator:</strong> Astro Developments, reprezentat de Costin Vlad &nbsp;·&nbsp; <strong>E-mail:</strong> slime.match3@gmail.com</div>
 
     <h2>1. Acceptarea Termenilor</h2>
-    <p>Prin descărcarea, instalarea sau utilizarea aplicației mobile <strong>Duet</strong> („Aplicația", „Serviciul"), declarați că ați citit, ați înțeles și sunteți de acord cu prezentele Termeni și Condiții de Utilizare. Dacă nu sunteți de acord, nu utilizați Aplicația.</p>
-    <p>Duet este o platformă de cunoaștere și relații romantice dezvoltată și operată de <strong>Astro Developments</strong>, cu reprezentantul Costin Vlad, România. Prezentul document constituie un acord juridic obligatoriu, guvernat de dreptul român și de legislația relevantă a Uniunii Europene.</p>
+    <p>Prin descărcarea, instalarea sau utilizarea aplicației mobile <strong>Duet</strong> („Aplicația", „Serviciul"), declarați că ați citit, ați înțeles și sunteți de acord cu prezentele Termeni și Condiții de Utilizare („Termenii"). Dacă nu sunteți de acord cu oricare dintre prevederile acestui document, nu utilizați Aplicația.</p>
+    <p>Duet este o platformă de cunoaștere și relații romantice dezvoltată și operată de <strong>Astro Developments</strong>, cu reprezentantul Costin Vlad, România. Serviciul este oferit utilizatorilor care îndeplinesc condițiile de eligibilitate descrise mai jos.</p>
+    <p>Prezentul document constituie un acord juridic obligatoriu între dumneavoastră, în calitate de utilizator, și Astro Developments, în calitate de operator al Serviciului. Termenii sunt guvernați de <strong>dreptul român</strong> și de legislația relevantă a Uniunii Europene.</p>
 
     <h2>2. Eligibilitate</h2>
     <h3>2.1 Vârsta minimă</h3>
-    <p>Aplicația Duet este destinată exclusiv persoanelor cu vârsta de <strong>18 ani împliniți</strong> sau mai mult. Nu permitem accesul minorilor sub nicio circumstanță; dacă descoperim un utilizator sub 18 ani, contul este suspendat și șters imediat.</p>
+    <p>Aplicația Duet este destinată <strong>exclusiv persoanelor cu vârsta de 18 ani împliniți</strong> sau mai mult. Prin crearea unui cont, confirmați că aveți cel puțin 18 ani. Deși platforma este orientată cultural spre publicul de 40+, accesul nu este restricționat tehnic persoanelor cu vârsta cuprinsă între 18 și 39 de ani.</p>
+    <p>Nu permitem accesul minorilor sub nicio circumstanță. Dacă descoperim că un utilizator are mai puțin de 18 ani, vom suspenda și șterge imediat contul, fără notificare prealabilă.</p>
     <h3>2.2 Capacitate juridică</h3>
-    <p>Trebuie să aveți capacitate juridică deplină pentru a încheia un contract valabil conform legislației române.</p>
+    <p>Trebuie să aveți capacitate juridică deplină pentru a încheia un contract valabil conform legislației române. Dacă utilizați Serviciul în numele unei entități juridice, declarați că sunteți autorizat să angajați acea entitate.</p>
     <h3>2.3 Restricții geografice</h3>
-    <p>Serviciul este disponibil în România și, în general, în statele membre UE. Ne rezervăm dreptul de a restricționa accesul din alte jurisdicții.</p>
+    <p>Serviciul este disponibil în România și, în general, în statele membre ale Uniunii Europene. Ne rezervăm dreptul de a restricționa accesul din alte jurisdicții, la discreția noastră.</p>
 
     <h2>3. Crearea Contului și Autentificarea</h2>
-    <p>Puteți crea un cont prin Facebook Login, Google Sign-In sau autentificare prin SMS (OTP). Sunteți unic responsabil pentru menținerea confidențialității acreditărilor și pentru toate activitățile din contul dumneavoastră. Un singur utilizator poate deține un singur cont activ. Vă angajați să furnizați informații exacte, complete și actuale.</p>
+    <h3>3.1 Metode de autentificare</h3>
+    <p>Puteți crea un cont Duet prin una din următoarele metode:</p>
+    <ul>
+      <li><strong>Facebook Login</strong> (OAuth 2.0, prin Meta Platforms Inc.);</li>
+      <li><strong>Google Sign-In</strong> (OAuth 2.0, prin Google LLC);</li>
+      <li><strong>Autentificare prin SMS</strong> (OTP — One-Time Password — prin număr de telefon).</li>
+    </ul>
+    <p>Prin utilizarea oricăreia dintre metodele de mai sus, acordați Duet permisiunea de a accesa informațiile de bază ale profilului furnizorului de autentificare ales (adresă de e-mail și, dacă este cazul, nume), în conformitate cu termenii acelui furnizor.</p>
+    <h3>3.2 Responsabilitatea pentru cont</h3>
+    <p>Sunteți <strong>unic responsabil</strong> pentru:</p>
+    <ul>
+      <li>Menținerea confidențialității acreditărilor de autentificare;</li>
+      <li>Toate activitățile care au loc în contul dumneavoastră;</li>
+      <li>Notificarea imediată a oricărui acces neautorizat la contul dumneavoastră.</li>
+    </ul>
+    <p>Nu permiteți terților să acceseze contul dumneavoastră. Un singur utilizator poate deține un singur cont activ.</p>
+    <h3>3.3 Acuratețea informațiilor</h3>
+    <p>Vă angajați să furnizați informații <strong>exacte, complete și actuale</strong> la crearea contului și la completarea profilului. Profilurile false sau înșelătoare încalcă prezentele Termeni și pot duce la suspendarea imediată a contului.</p>
 
     <h2>4. Regulile de Conduită ale Utilizatorului</h2>
+    <p>Prin utilizarea Duet, vă angajați să respectați următoarele reguli de conduită:</p>
     <h3>4.1 Comportament respectuos</h3>
-    <p>Tratați toți utilizatorii cu respect și demnitate. Nu adresați mesaje jignitoare, obscene, amenințătoare sau hărțuitoare. Nu desfășurați hărțuire sau urmărire obsesivă.</p>
+    <ul>
+      <li>Tratați toți utilizatorii cu <strong>respect și demnitate</strong>, indiferent de vârstă, gen, origine sau alte caracteristici;</li>
+      <li>Nu adresați mesaje jignitoare, obscene, amenințătoare sau hărțuitoare altor utilizatori;</li>
+      <li>Nu desfășurați campanii de hărțuire sau urmărire obsesivă (stalking) față de alți utilizatori.</li>
+    </ul>
     <h3>4.2 Autenticitatea identității</h3>
-    <p>Utilizați exclusiv fotografii reale ale dumneavoastră. Nu pretindeți altă identitate. Nu creați profiluri multiple.</p>
+    <ul>
+      <li>Utilizați <strong>exclusiv fotografii reale</strong> ale dumneavoastră pe profil;</li>
+      <li>Nu pretindeți că sunteți altcineva sau că aveți o altă identitate decât cea reală;</li>
+      <li>Nu creați profiluri multiple;</li>
+      <li>Nu utilizați fotografii ale altei persoane fără consimțământul explicit al acesteia.</li>
+    </ul>
     <h3>4.3 Interacțiuni financiare</h3>
-    <p>Nu solicitați și nu acceptați bani, transferuri, criptomonede sau alte beneficii materiale de la alți utilizatori. Raportați imediat orice solicitare financiară.</p>
+    <ul>
+      <li><strong>Nu solicitați</strong> și nu acceptați bani, transferuri bancare, criptomonede, cadouri de valoare sau alte beneficii materiale de la alți utilizatori ai platformei;</li>
+      <li><strong>Nu oferiți</strong> bani sau beneficii materiale altor utilizatori în scopul obținerii de interacțiuni romantice sau sexuale;</li>
+      <li>Raportați imediat orice utilizator care vă solicită bani sau vă propune tranzacții financiare.</li>
+    </ul>
     <h3>4.4 Utilizare comercială interzisă</h3>
-    <p>Nu promovați produse sau servicii prin profil sau mesaje. Nu folosiți Serviciul pentru spam sau marketing direct.</p>
+    <ul>
+      <li><strong>Nu promovați</strong> produse, servicii, site-uri web sau alte platforme comerciale prin intermediul profilului sau al mesajelor;</li>
+      <li><strong>Nu recrutați</strong> utilizatori pentru alte servicii de dating, rețele MLM, comunități online sau orice altă activitate comercială;</li>
+      <li><strong>Nu utilizați</strong> Serviciul pentru spam, publicitate nesolicitată sau orice formă de marketing direct.</li>
+    </ul>
 
     <h2>5. Activități Interzise</h2>
-    <p><strong>Escrocherii romantice (Romance Scams):</strong> constituie fraudă conform Codului Penal Român (art. 244) și vor fi raportate autorităților.</p>
-    <p><strong>Catfishing:</strong> crearea unui profil fals sau utilizarea fotografiilor altora fără consimțământ este interzisă.</p>
-    <p><strong>Solicitarea de servicii sexuale:</strong> interzisă și poate constitui infracțiune.</p>
-    <p><strong>Conținut ilegal:</strong> nuditate, material pornografic, conținut care încurajează violența sau discriminarea, malware, activități ilegale.</p>
-    <p><strong>Inginerie inversă și abuz tehnic:</strong> interzisă decompilarea, scraping-ul de date sau supraîncărcarea infrastructurii noastre.</p>
+    <p>Sunt strict interzise, prin prezentele Termeni, și pot atrage consecințe legale:</p>
+    <h3>5.1 Escrocherii romantice (Romance Scams)</h3>
+    <p>Constituie fraudă și este strict interzisă orice tentativă de a manipula emoțional un utilizator în scopul obținerii de beneficii financiare. Escrocheriile romantice reprezintă o infracțiune conform <strong>Codului Penal Român (art. 244 — înșelăciunea)</strong> și vor fi raportate autorităților competente.</p>
+    <h3>5.2 Catfishing</h3>
+    <p>Este interzisă crearea unui profil fals sau înșelător, utilizarea fotografiilor altor persoane fără consimțământ ori pretinderea unei identități false pentru a manipula alți utilizatori.</p>
+    <h3>5.3 Solicitarea de servicii sexuale</h3>
+    <p>Este interzisă orice comunicare care propune, solicită sau aranjează servicii sexuale contra cost. O astfel de conduită poate constitui infracțiune conform legislației române.</p>
+    <h3>5.4 Conținut ilegal sau dăunător</h3>
+    <p>Este interzisă postarea sau transmiterea de conținut care:</p>
+    <ul>
+      <li>Conține nuditate, material pornografic sau conținut sexual explicit neautorizat;</li>
+      <li>Încurajează violența, ura sau discriminarea;</li>
+      <li>Încalcă drepturile de proprietate intelectuală ale terților;</li>
+      <li>Conține viruși, malware sau cod dăunător;</li>
+      <li>Promovează activități ilegale.</li>
+    </ul>
+    <h3>5.5 Inginerie inversă și abuz tehnic</h3>
+    <p>Este interzisă orice tentativă de a decompila, extrage, reproduce sau modifica codul sursă al Aplicației, de a accesa serverele noastre prin mijloace neautorizate, de a efectua scraping de date sau de a supraîncărca infrastructura noastră.</p>
 
     <h2>6. Conținut Generat de Utilizatori — Proprietate și Licență</h2>
-    <p>Dumneavoastră dețineți toate drepturile asupra conținutului încărcat. Prin încărcare, acordați Astro Developments o licență neexclusivă, gratuită, limitată pentru a stoca, reproduce și afișa conținutul exclusiv în scopul furnizării Serviciului. Licența nu include utilizare în scopuri de marketing fără acordul dumneavoastră expres și expiră la ștergerea contului.</p>
+    <h3>6.1 Proprietatea dumneavoastră</h3>
+    <p>Dumneavoastră dețineți toate drepturile de autor și drepturile de proprietate intelectuală asupra conținutului pe care îl încărcați în Aplicație (fotografii, text bio, mesaje).</p>
+    <h3>6.2 Licența acordată Duet</h3>
+    <p>Prin încărcarea conținutului în Aplicație, acordați <strong>Astro Developments</strong> o licență <strong>neexclusivă, gratuită, limitată teritorial la spațiul necesar furnizării Serviciului</strong> pentru a:</p>
+    <ul>
+      <li>Stoca, reproduce, procesa și afișa fotografiile și textul de profil <strong>exclusiv în scopul furnizării Serviciului</strong> altor utilizatori;</li>
+      <li>Redimensiona sau comprima fotografiile din motive tehnice (optimizare, afișare);</li>
+      <li>Păstra conținutul pe serverele Supabase pe durata existenței contului.</li>
+    </ul>
+    <p>Această licență <strong>nu</strong> include dreptul de a utiliza fotografiile sau conținutul dumneavoastră în scopuri de marketing, publicitate sau orice alt scop comercial fără acordul dumneavoastră expres. Licența expiră automat la ștergerea contului, după finalizarea procesului de ștergere a datelor descris în Politica de Confidențialitate.</p>
+    <h3>6.3 Declarații privind conținutul</h3>
+    <p>Prin încărcarea oricărui conținut, declarați că:</p>
+    <ul>
+      <li>Dețineți drepturile necesare sau aveți permisiunea de a utiliza conținutul respectiv;</li>
+      <li>Conținutul nu încalcă drepturile niciunei terțe persoane;</li>
+      <li>Fotografiile vă reprezintă exclusiv pe dumneavoastră.</li>
+    </ul>
 
     <h2>7. Raportare și Blocare</h2>
-    <p>Puteți raporta profile pentru conținut ofensator, profil fals, spam sau alt motiv. Puteți bloca utilizatori, ceea ce ascunde profilurile reciproc și șterge automat orice match existent. Duet este o platformă cu moderare reactivă; răspunderea pentru comportamentul altor utilizatori revine exclusiv acestora.</p>
+    <h3>7.1 Raportarea profilelor</h3>
+    <p>Aplicația Duet pune la dispoziție funcția „<strong>Raportează profil</strong>", accesibilă din ecranul de descoperire, precum și funcția „<strong>Raportează și blochează</strong>" din meniul oricărei conversații. Puteți raporta un profil pentru:</p>
+    <ul>
+      <li>Conținut ofensator;</li>
+      <li>Profil fals sau înșelător;</li>
+      <li>Spam sau solicitare comercială;</li>
+      <li>Alt motiv specificat de dumneavoastră.</li>
+    </ul>
+    <p>Toate raportările sunt revizuite de echipa noastră. Ne rezervăm dreptul de a lua măsuri (avertisment, suspendare temporară, ștergere) pe baza investigației.</p>
+    <h3>7.2 Blocarea utilizatorilor</h3>
+    <p>Puteți bloca orice utilizator prin funcția „<strong>Blochează utilizator</strong>" disponibilă în aplicație. Blocarea are ca efect:</p>
+    <ul>
+      <li>Ascunderea reciprocă a profilelor;</li>
+      <li>Ștergerea automată a oricărui match existent între dumneavoastră și utilizatorul blocat;</li>
+      <li>Imposibilitatea de a comunica în continuare.</li>
+    </ul>
+    <h3>7.3 Limitele moderării</h3>
+    <p>Duet este o platformă cu moderare reactivă (bazată pe raportări). Nu garantăm monitorizarea în timp real a tuturor conversațiilor. Răspunderea pentru comportamentul altor utilizatori revine exclusiv acestora.</p>
 
     <h2>8. Abonamente — Silver și Gold</h2>
-    <p><strong>Silver:</strong> acces la lista celor care ți-au dat like și descoperire extinsă. <strong>Gold:</strong> include Silver plus „Super-interes" și statistici avansate.</p>
-    <p>Plata se efectuează exclusiv prin Apple App Store sau Google Play Billing. Astro Developments nu procesează date de plată. Abonamentele se reînnoiesc automat, cu excepția anulării cu cel puțin <strong>24 de ore</strong> înainte de reînnoire. Anularea: iOS — Setări → Abonamente → Duet; Android — Google Play Store → Plăți și abonamente → Duet.</p>
-    <p>Nu se oferă rambursări proprii, în conformitate cu politicile platformelor de distribuție. Modificările de preț vor fi comunicate cu cel puțin <strong>30 de zile</strong> înainte.</p>
+    <h3>8.1 Niveluri de abonament</h3>
+    <p>Aplicația Duet oferă funcționalități premium prin două niveluri de abonament:</p>
+    <ul>
+      <li><strong>Silver:</strong> acces la lista de utilizatori care ți-au dat like și alte funcționalități de descoperire extinsă;</li>
+      <li><strong>Gold:</strong> include toate funcționalitățile Silver, plus capacitatea de a trimite „Super-interes" (o atenție specială față de un profil) și acces la statistici avansate.</li>
+    </ul>
+    <h3>8.2 Prețuri și facturare</h3>
+    <p>Prețurile abonamentelor sunt afișate în aplicație, în moneda locală, înainte de confirmare. Prețurile includ toate taxele aplicabile. Abonamentele se facturează <strong>lunar</strong> sau <strong>anual</strong>, după cum este selectat la momentul achiziției.</p>
+    <p>Plata se efectuează exclusiv prin:</p>
+    <ul>
+      <li><strong>Apple App Store</strong> (pentru utilizatorii iOS) — In-App Purchase;</li>
+      <li><strong>Google Play Billing</strong> (pentru utilizatorii Android).</li>
+    </ul>
+    <p>Astro Developments nu procesează și nu stochează date de plată. Orice problemă de facturare trebuie adresată direct Apple Inc. sau Google LLC.</p>
+    <h3>8.3 Reînnoire automată</h3>
+    <p>Abonamentele se reînnoiesc <strong>automat</strong> la finalul fiecărei perioade de facturare, cu excepția cazului în care sunt anulate cu cel puțin <strong>24 de ore înainte</strong> de data reînnoirii. Suma corespunzătoare perioadei următoare este debitată în contul dumneavoastră la confirmare, în termen de 24 de ore înainte de data reînnoirii.</p>
+    <h3>8.4 Anularea abonamentului</h3>
+    <p>Puteți anula reînnoirea automată oricând, prin:</p>
+    <ul>
+      <li><strong>iOS:</strong> Setări → [Profilul dumneavoastră] → Abonamente → Duet → Anulare;</li>
+      <li><strong>Android:</strong> Google Play Store → Profilul meu → Plăți și abonamente → Abonamente → Duet → Anulare.</li>
+    </ul>
+    <p>Anularea oprește viitoarele reînnoiri, dar <strong>nu generează rambursarea</strong> perioadei deja achitate. Continuați să beneficiați de funcționalitățile premium până la sfârșitul perioadei curente de facturare.</p>
+    <h3>8.5 Politica de rambursare</h3>
+    <p>Plățile efectuate prin Apple App Store sau Google Play Billing sunt supuse politicilor de rambursare ale acestor platforme. Astro Developments nu oferă rambursări proprii pentru abonamentele achitate, în conformitate cu politicile platformelor de distribuție.</p>
+    <p>Dacă considerați că vi s-a facturat o sumă incorectă, contactați Apple Support sau Google Play Support, după caz.</p>
+    <h3>8.6 Modificări de prețuri</h3>
+    <p>Ne rezervăm dreptul de a modifica prețurile abonamentelor. Orice modificare de preț va fi comunicată cu cel puțin <strong>30 de zile</strong> înainte de intrarea în vigoare, prin notificare în aplicație sau prin e-mail. Utilizarea continuă a Serviciului după intrarea în vigoare a noilor prețuri constituie acceptarea acestora.</p>
 
     <h2>9. Suspendarea și Încetarea Contului</h2>
-    <p>Puteți șterge contul oricând din Profil → Setări → Șterge cont. Ne rezervăm dreptul de a suspenda sau șterge contul pentru încălcarea Termenilor, activități frauduloase, informații false, hărțuire sau obligații legale. La ștergere, abonamentele active trebuie anulate separat prin Apple/Google.</p>
+    <h3>9.1 Ștergerea contului de către utilizator</h3>
+    <p>Puteți șterge contul oricând, din secțiunea <strong>Profilul meu → „Șterge contul"</strong>. Procesul funcționează astfel:</p>
+    <ul>
+      <li>La confirmarea cererii, profilul dumneavoastră devine <strong>imediat invizibil</strong> pentru ceilalți utilizatori;</li>
+      <li>Beneficiați de o <strong>perioadă de grație de 7 zile</strong>, în care puteți anula cererea direct din aplicație („Anulează ștergerea") — contul revine la normal, fără pierderi de date;</li>
+      <li>După expirarea perioadei de grație, contul, datele de profil, fotografiile și mesajele sunt eliminate <strong>definitiv</strong>, conform Politicii de Confidențialitate, în termen de cel mult 30 de zile de la data cererii.</li>
+    </ul>
+    <h3>9.2 Suspendarea de către Duet</h3>
+    <p>Ne rezervăm dreptul de a suspenda sau șterge contul dumneavoastră, cu sau fără preaviz, în cazul în care:</p>
+    <ul>
+      <li>Încălcați oricare dintre prevederile prezentelor Termeni;</li>
+      <li>Desfășurați activități frauduloase sau ilegale prin intermediul Serviciului;</li>
+      <li>Furnizați informații false sau înșelătoare;</li>
+      <li>Hărțuiți, amenințați sau vătămați alți utilizatori;</li>
+      <li>Acțiunile dumneavoastră pun în pericol siguranța sau integritatea platformei;</li>
+      <li>Suntem obligați legal să procedăm astfel.</li>
+    </ul>
+    <p>Suspendarea poate fi permanentă și fără drept de contestație în cazul încălcărilor grave.</p>
+    <h3>9.3 Efectele încetării</h3>
+    <p>La ștergerea contului (indiferent de inițiator):</p>
+    <ul>
+      <li>Accesul la Serviciu încetează imediat;</li>
+      <li>Datele de profil sunt șterse conform Politicii de Confidențialitate;</li>
+      <li>Abonamentele active trebuie anulate separat prin Apple/Google (nu se realizează automat la ștergerea contului Duet);</li>
+      <li>Nu se acordă rambursări pentru perioadele de abonament neutilizate.</li>
+    </ul>
 
     <h2>10. Proprietate Intelectuală</h2>
-    <p>Toate elementele Aplicației care nu constituie conținut generat de utilizatori sunt proprietatea exclusivă a Astro Developments. Reproducerea sau utilizarea comercială fără acord scris este interzisă.</p>
+    <p>Toate elementele Aplicației Duet care nu constituie conținut generat de utilizatori — inclusiv, dar fără a se limita la: codul sursă, designul interfeței, logo-ul, paleta de culori, textele generice, denumirile funcționalităților — sunt proprietatea exclusivă a <strong>Astro Developments</strong> sau sunt utilizate sub licență.</p>
+    <p>Este interzisă reproducerea, distribuirea, modificarea sau utilizarea comercială a oricărui element al Aplicației fără acordul scris prealabil al Astro Developments.</p>
 
     <h2>11. Declinarea Garanțiilor</h2>
-    <p>Serviciul este furnizat „ca atare", fără garanții privind funcționarea neîntreruptă, succesul romantic sau comportamentul altor utilizatori. Utilizați Serviciul pe propria răspundere.</p>
+    <p>Serviciul Duet este furnizat „ca atare" și „disponibil", fără nicio garanție explicită sau implicită, inclusiv, dar fără a se limita la:</p>
+    <ul>
+      <li>Garanții de funcționare neîntreruptă sau fără erori;</li>
+      <li>Garanții privind numărul de utilizatori activi, potrivirile primite sau succesul romantic;</li>
+      <li>Garanții privind comportamentul altor utilizatori — nu verificăm identitatea utilizatorilor și nu garantăm că informațiile furnizate de aceștia sunt exacte.</li>
+    </ul>
+    <p>Utilizați Serviciul pe propria răspundere. Astro Developments nu este responsabilă pentru comportamentul offline al utilizatorilor care se cunosc prin intermediul Aplicației.</p>
 
     <h2>12. Limitarea Răspunderii</h2>
-    <p>Astro Developments nu va fi răspunzătoare pentru daune indirecte, incidentale sau consecvente. Răspunderea totală cumulată nu va depăși suma plătită în ultimele 3 luni sau 50 RON, dacă nu ați efectuat plăți. Limitarea nu se aplică în cazuri de dol, culpă gravă sau prejudicii fizice.</p>
+    <p>În măsura permisă de legislația română și europeană aplicabilă, <strong>Astro Developments nu va fi răspunzătoare</strong> față de dumneavoastră pentru:</p>
+    <ul>
+      <li>Daune indirecte, incidentale, speciale, punitive sau consecvente;</li>
+      <li>Pierderea de date, profituri, oportunități sau reputație;</li>
+      <li>Daune rezultate din utilizarea sau incapacitatea de utilizare a Serviciului;</li>
+      <li>Daune cauzate de comportamentul altor utilizatori.</li>
+    </ul>
+    <p>Răspunderea totală cumulată a Astro Developments față de dumneavoastră, indiferent de natura revendicării, nu va depăși <strong>suma plătită de dumneavoastră pentru Serviciu în ultimele 3 luni</strong> sau, dacă nu ați efectuat nicio plată, suma de <strong>50 RON</strong>.</p>
+    <p>Nicio prevedere din prezentul articol nu exclude sau limitează răspunderea Astro Developments în cazuri de dol, culpă gravă sau prejudicii cauzate integrității fizice ori sănătății, situații în care răspunderea nu poate fi limitată conform legii române.</p>
 
     <h2>13. Soluționarea Disputelor și Legea Aplicabilă</h2>
-    <p>Contactați-ne mai întâi la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a> pentru soluționare amiabilă. Termenii sunt guvernați de dreptul român. Disputele nesolutionate amiabil vor fi supuse instanțelor competente din România. Consumatorii UE pot folosi platforma SOL: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
+    <h3>13.1 Soluționare amiabilă</h3>
+    <p>În caz de dispută legată de utilizarea Serviciului sau de prezentele Termeni, vă rugăm să ne contactați mai întâi la <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a>. Vom depune eforturi rezonabile pentru a rezolva orice problemă amiabil în termen de 30 de zile.</p>
+    <h3>13.2 Legea aplicabilă</h3>
+    <p>Prezentele Termeni sunt guvernate de <strong>dreptul român</strong>, inclusiv Codul Civil și legislația aplicabilă consumatorilor (O.G. nr. 21/1992 privind protecția consumatorilor și legislația secundară relevantă).</p>
+    <h3>13.3 Jurisdicția</h3>
+    <p>Orice dispută care nu poate fi soluționată amiabil va fi supusă jurisdicției exclusive a <strong>instanțelor judecătorești competente din România</strong>, conform regulilor de competență prevăzute de Codul de Procedură Civilă Român.</p>
+    <h3>13.4 Soluționare alternativă a litigiilor (SAL)</h3>
+    <p>Consumatorii care sunt rezidenți în Uniunea Europeană pot, de asemenea, utiliza platforma europeană de soluționare online a litigiilor (SOL), disponibilă la adresa: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
 
     <h2>14. Forța Majoră</h2>
-    <p>Astro Developments nu va fi răspunzătoare pentru întârzieri cauzate de evenimente de forță majoră, inclusiv întreruperi ale serviciilor terțe (Supabase, Firebase, Apple, Google).</p>
+    <p>Astro Developments nu va fi răspunzătoare pentru întârzierea sau neexecutarea oricărei obligații ca urmare a unor evenimente de forță majoră — inclusiv, dar fără a se limita la: dezastre naturale, pandemii, acțiuni ale autorităților, întreruperi de rețea sau servicii de la terți (Supabase, Firebase, Apple, Google) — care sunt în afara controlului rezonabil al operatorului.</p>
 
     <h2>15. Modificări ale Termenilor</h2>
-    <p>Modificările semnificative vor fi comunicate cu cel puțin <strong>15 zile</strong> înainte, prin notificare push sau mesaj în aplicație. Continuarea utilizării constituie acceptare.</p>
+    <p>Ne rezervăm dreptul de a modifica prezentele Termeni și Condiții în orice moment. Orice modificare semnificativă va fi comunicată utilizatorilor cu cel puțin <strong>15 zile înainte</strong> de intrarea în vigoare, prin:</p>
+    <ul>
+      <li>Notificare push în Aplicație;</li>
+      <li>Mesaj afișat la deschiderea Aplicației;</li>
+      <li>Actualizarea datei „Data intrării în vigoare" din antetul acestui document.</li>
+    </ul>
+    <p>Dacă nu sunteți de acord cu noile Termeni, puteți șterge contul înainte de data intrării în vigoare a modificărilor. Continuarea utilizării Serviciului după această dată constituie acceptarea modificărilor.</p>
 
     <h2>16. Dispoziții Finale</h2>
-    <p>Dacă o prevedere e declarată nulă, celelalte rămân în vigoare. Nerenunțarea la o prevedere nu constituie renunțare permanentă. Prezentele Termeni, împreună cu Politica de Confidențialitate, constituie acordul integral dintre dumneavoastră și Astro Developments.</p>
+    <h3>16.1 Separabilitate</h3>
+    <p>Dacă orice prevedere a prezentelor Termeni este declarată ilegală, nulă sau inaplicabilă de o instanță competentă, celelalte prevederi rămân în vigoare și producătoare de efecte.</p>
+    <h3>16.2 Nerenunțare</h3>
+    <p>Faptul că Astro Developments nu insistă asupra respectării oricărei prevederi a prezentelor Termeni nu constituie o renunțare la dreptul de a invoca acea prevedere în viitor.</p>
+    <h3>16.3 Integralitatea acordului</h3>
+    <p>Prezentele Termeni, împreună cu Politica de Confidențialitate, constituie acordul integral dintre dumneavoastră și Astro Developments cu privire la utilizarea Serviciului Duet și înlocuiesc orice acorduri anterioare privind același subiect.</p>
 
     <h2>17. Date de Contact</h2>
     <p><strong>Operator:</strong> Astro Developments<br><strong>Reprezentant:</strong> Costin Vlad<br><strong>E-mail:</strong> <a href="mailto:slime.match3@gmail.com">slime.match3@gmail.com</a></p>
-    <p>Răspundem la toate solicitările în termen de maximum 10 zile lucrătoare.</p>
+    <p>Răspundem la toate solicitările în termen de maximum <strong>10 zile lucrătoare</strong>.</p>
 
     <hr class="legal-divider">
-    <p style="font-size:13.5px;">Ultima actualizare: 1 iulie 2026 · © 2026 Astro Developments — Costin Vlad. Toate drepturile rezervate.</p>
+    <p style="font-size:13.5px;">Ultima actualizare: 3 iulie 2026 · © 2026 Astro Developments — Costin Vlad. Toate drepturile rezervate.</p>
   </div>
 </div>
 
